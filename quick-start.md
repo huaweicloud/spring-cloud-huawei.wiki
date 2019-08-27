@@ -1,4 +1,4 @@
-## Quick Start
+
 Use the examples provided by the project to implement registration and discovery.
 We provide three projects under spring-cloud-servicecomb-sample to simulate 
 the migration of the spring cloud project to the Apache ServiceComb registry:
