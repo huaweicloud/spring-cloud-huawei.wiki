@@ -1,8 +1,8 @@
 # 主要迁移步骤
 
-* [修改pom文件](modify_pom)。移除Spring Cloud Alibaba和Nacos相关依赖，并替换为Spring Cloud Huawei相关依赖。
-* 修改bootstrap.yml文件。将Spring Cloud Alibaba和Nacos相关配置， 修改为Spring Cloud Huawei相关配置。
-* 其他修改：
+* [修改pom文件](#modify_pom)。移除Spring Cloud Alibaba和Nacos相关依赖，并替换为Spring Cloud Huawei相关依赖。
+* [修改bootstrap.yml文件](#modify_bootstrap)。将Spring Cloud Alibaba和Nacos相关配置， 修改为Spring Cloud Huawei相关配置。
+* [其他修改](#modify_other)
   * yaml配置文件迁移
   * 网关流控迁移
   * 应用隔离和环境隔离
@@ -85,7 +85,7 @@
     </dependency>
 ```
 
-## 修改bootstrap.yml文件
+##  <a id="modify_bootstrap">修改bootstrap.yml文件</a>
 
 删除 Spring Cloud Alibaba和Nacos相关配置，并增加Spring Cloud Huawei相关配置。 这里不详细描述删除的内容， 增加的内容如下：
 
@@ -119,21 +119,21 @@ spring:
         akskCustomCipher: defau
 ```
 
-## 其他修改
+## <a id="modify_other">其他修改</a>
 
 ### yaml配置文件迁移
 
-Nacos通过data-id可以指定yml各个是配置文件。 而CSE第一代引擎只支持key-value的配置，第二代引擎支持更加丰富的配置格式。 本文说明如何用一代引擎提供yml格式的文件配置。 二代引擎上线后可以直接使用二代引擎 
+Nacos通过data-id可以指定yaml格式的配置文件。 而CSE第一代引擎只支持key-value的配置，第二代引擎支持更加丰富的配置格式。 本文说明如何用一代引擎提供yaml格式的文件配置。 二代引擎上线后可以直接使用yaml格式 ，就不需要这个方式了。
 
 ```
 spring:
   cloud:
     servicecomb:
       config:
-        fileSource: provider.yaml
+        fileSource: configruation1.yaml,configruation2.yaml
 ```
 
-bootsrap.yml文件中指定上述配置项， 每个fileSource对应配置中心的一个key，建议以yaml文件名作为key名。 然后key的内容可以录入yaml内容。 provider.yaml等价于Nacos的data-id。 
+bootsrap.yml文件中指定上述配置项， 每个fileSource对应配置中心的一个key，建议以yaml文件名作为key名，例子中定义了两个key：configruation1.yaml和configruation2.yaml 。 然后需要在配置中心录入两个key对应的yaml内容。
 
 
 ### 网关流控迁移
@@ -142,7 +142,23 @@ Spring Cloud Alibaba集成Sentinel以后， 可以通过实现一个 GlobalFilte
 
 * [在网关实现 GlobalFilter](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitFilter.java)
 * [自定义错误处理](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitWebExceptionHandler.java) 
+* [将开发好的RateLimitFilter和RateLimitWebExceptionHandler声明为bean](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RouteConfiguration.java)
+* 使用动态配置的方式下发流控规则
 
+```
+## rate limiting configuration
+servicecomb:
+  matchGroup:
+    allOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+  rateLimiting:
+    allOperation: |
+      rate: 100
+```
+
+流控规则也可以统一放到配置文件，通过配置中心下发。 参考“yaml配置文件迁移”章节的说明。 
 
 ### 应用隔离和环境隔离
 Spring Cloud Alibaba的Nacos有namespace和group等概念支持逻辑隔离， Spring Cloud Huawei 也支持应用隔离和环境隔离，不同的应用和环境是无法相互发现的，配置也支持不同的下发粒度。配置项：
