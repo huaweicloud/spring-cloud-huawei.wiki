@@ -1,1 +1,1 @@
-Welcome to the spring-cloud-huawei wiki!
+[快速开始](quick_start)
