@@ -30,6 +30,50 @@ public Base echo(Base b) { if (b instanceof Child) {} }
 jackson在反序列化以后，只能得到基类信息，子类信息和类型都丢失了。 如果需要得到子类信息，需要在基类和子类增加相应的标签：
 
 ```
+@JsonTypeInfo(use = Id.CLASS, defaultImpl = Base.class)
 class Base {}
+@JsonTypeInfo(use = Id.CLASS, defaultImpl = Child.class)
 class Child extends Base {}
 ```
+
+[更多基类、泛型的例子参考][generic-example]
+
+## 属性使用泛型
+
+```
+class Generic<T> {T data}
+```
+
+泛型序列化， jackson不会包含data的类型信息。这个问题和基类序列化问题类似。 如果基类增加了@JsonTypeInfo, 泛型的属性也需要增加这个信息，否则会导致反序列化失败。 
+
+```
+class Generic<T> {
+@JsonTypeInfo(use = Id.CLASS
+T data;
+}
+```
+
+[更多基类、泛型的例子参考][generic-example]
+
+## 特殊序列化要求
+
+如果存在微服务A、B、C， A是jackson应用，B、C是hessian应用， A调用B、B调用C， 有些业务需要在A定制ObjectMapper，将日期序列化为类似yyyy-MM-dd的格式。 将B、C都改造为jackson应用后，在会导致B调用C的时候，B序列化日期类型为yyyy-MM-dd的格式, C无法反序列化。 这种情况，建议统一日期的格式为ISO标准格式，前后台都遵循这个标准解析。 
+
+```
+@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss Z", timezone="America/New_York")
+Date time
+```
+
+# 兼容性方案
+Spring Cloud Huawei 1.7.1-2020.0.x 版本提供了兼容性方案，可以采用hessian2编码。 例子如下：
+
+```
+  @PostMapping(path = "base", consumes = "x-application/hessian2",
+      produces = "x-application/hessian2")
+  Base base(@RequestBody Base b);
+```
+
+[完整例子参考](https://github.com/huaweicloud/spring-cloud-huawei/pull/551/files)
+
+[generic-example]: https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/migrate/hsf/hsf-pandora-boot-springcloud/hsf-pandora-boot-provider/src/test/java/com/alibaba/edas/serialization/test
+
