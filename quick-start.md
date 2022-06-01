@@ -112,4 +112,4 @@ public class ConsumerController {
 响应：    浏览器 <---- 微服务网关 <---- 微服务消费者  <--- 微服务提供者
 ```
 
-[Spring Cloud Huawei Samples]: https://github.com/huaweicloud/spring-cloud-huawei-samples
+[Spring Cloud Huawei Samples]: https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/basic
