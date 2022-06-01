@@ -4,7 +4,7 @@
 基础设施已经由微服务平台和微服务框架实现了，从开发者而言，微服务的应用架构、使用的技术栈
 都变得更加简单。
 
-[Spring Cloud Huawei Samples][Spring Cloud Huawei Samples]提供了一个典型的微服务架构应用，
+[Spring Cloud Huawei Samples][Spring Cloud Huawei Samples] 提供了一个典型的微服务架构应用，
 它包括微服务网关、微服务提供者和微服务消费者三个微服务。通过下载该项目，就实现了快速搭建
 具备简单功能的微服务应用。
 
@@ -104,4 +104,4 @@ public class ConsumerController {
 ```
 
 
-[Spring Cloud Huawei Samples]: (https://github.com/huaweicloud/spring-cloud-huawei-samples)
+[Spring Cloud Huawei Samples]: https://github.com/huaweicloud/spring-cloud-huawei-samples
