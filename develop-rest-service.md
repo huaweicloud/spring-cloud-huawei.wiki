@@ -84,8 +84,8 @@ public class ConsumerApplication {
 * 调用服务端控制层
 
 comsumer客户端相对前段也是一个服务提供者，需要通过@GetMapping、@PostMapping、@PutMapping和@DeleteMapping来提供url路径；
-调用服务端URL格式为：http://basic-provider/sayHello。以用SpringMVC开发微服务中定义的服务提供者为例，其微服务名称是
-basic-provider，请求Path是/sayHello，具体代码示例如下：
+调用服务端URL格式为：http://basic-provider/sayHello。
+以用SpringMVC开发微服务中定义的服务提供者为例，其微服务名称是basic-provider，请求Path是/sayHello，具体代码示例如下：
 
 ```
 @RestController
