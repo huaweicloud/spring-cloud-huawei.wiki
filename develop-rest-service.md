@@ -133,4 +133,4 @@ public class ConsumerController {
 }
 ```
 
-# [跨服务调用](cross-app-invoking)
+# [跨应用调用](cross-app-invoking)
