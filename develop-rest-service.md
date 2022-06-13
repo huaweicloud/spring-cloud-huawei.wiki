@@ -53,6 +53,7 @@ spring:
       discovery:
         version: 0.0.1
 		allowCrossApp: true
+		
 ```
 
 # comsumer客户端开发
