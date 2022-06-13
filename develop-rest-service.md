@@ -52,7 +52,7 @@ spring:
     servicecomb:
       discovery:
         version: 0.0.1
-		allowCrossApp: true
+        allowCrossApp: true
 ```
 
 # comsumer客户端开发
