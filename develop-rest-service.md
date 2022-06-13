@@ -1,6 +1,5 @@
 # 开发REST服务和调用REST服务
 
-
 # provider服务端开发
 
 * Application服务启动
@@ -134,3 +133,4 @@ public class ConsumerController {
 }
 ```
 
+# [跨服务调用](cross-app-invoking)
