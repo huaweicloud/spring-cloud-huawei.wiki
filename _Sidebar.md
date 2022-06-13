@@ -1,11 +1,11 @@
 * [Spring Cloud Huawei开发框架概述](Home)
 * [快速开始](quick-start)
 * 使用Spring Cloud Huawei功能
-  * [使用配置中心](using-configuration)
-  * [流量特征治理](using-governance)
   * [配置POM依赖](deploy-pom-dependent)
   * [bootstrap.yml配置](bootstrap-deploy)
   * [开发REST服务和调用REST服务](develop-rest-service)
+  * [使用配置中心](using-configuration)
+  * [流量特征治理](using-governance)
 * 生态集成
   * [集成和使用seata](using-seata)
 * 迁移改造问题
