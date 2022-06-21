@@ -50,7 +50,8 @@ servicecomb:
 在matches里面指定serviceName，可以让限流器只限制consumer微服务的流量。
 
 ## Spring Cloud Gateway
-可以在 Spring Cloud Gateway 使用限流策略。
+可以在 Spring Cloud Gateway 使用限流策略。由于进入Spring Cloud Gateway的流量信息没有
+微服务概念，所以Spring Cloud Gateway不能配置某个微服务的流量，只能配置某个业务的流量。
 
 ## 注意事项
 
