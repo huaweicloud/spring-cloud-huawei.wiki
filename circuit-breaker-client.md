@@ -1,0 +1,60 @@
+# 客户端熔断
+
+客户端熔断也被称为实例隔离。在客户端请求服务端的某个实例多次失败以后，后续请求不再访问这个实例。
+
+Spring Cloud Huawei的客户端熔断可以用下图表示：
+
+```text
+            请求
+consumer ------REST----X---> provider（instance1)
+               <-------X---
+         ------REST----X---> provider（instance1)
+               <-------X---
+         ------REST----Y---> provider（instance2)
+               <-------Y---
+         ------REST----Y---> provider（instance2)
+               <-------Y---
+         ------REST----Y---> provider（instance2)
+               <-------Y---
+```
+
+客户端熔断在无损升级等场景被广泛使用。在升级场景，由于客户端无法即使感知服务端的实例下线，会存在
+短暂的服务调用失败。客户端熔断通常会搭配[客户端容错](fault-client)来达到无损升级的目的。
+
+## 配置客户端熔断策略
+
+```yaml
+servicecomb:
+  instanceIsolation:
+    default: |
+      minimumNumberOfCalls: 10
+      slidingWindowSize: 10
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 20
+```
+
+上述配置对所有实例启用了客户端熔断策略。 该策略采用COUNT_BASED滑动窗口策略，窗口大小为10个请求，到达
+10个请求的时候，开始计算错误率，如果错误率达到20%，就会对后续请求进行熔断。默认的滑动窗口策略是
+TIME_BASED。
+
+可以针对不同的微服务设置差异化的熔断策略：
+
+```yaml
+servicecomb:
+  instanceIsolation:
+    provider: |
+      minimumNumberOfCalls: 10
+      slidingWindowSize: 10
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 20
+```
+
+上述配置的熔断策略应用于consumer调用provider的情况。调用其他服务端的时候，不会生效。
+
+## Spring Cloud Gateway
+可以在 Spring Cloud Gateway 使用客户端熔断策略。
+
+## 注意事项
+
+集成Spring Cloud Huawei以后，默认集成了客户端熔断模块 `spring-cloud-starter-huawei-governance`，
+只需要通过配置开启具体的客户端熔断策略。

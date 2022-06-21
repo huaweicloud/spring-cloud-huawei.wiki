@@ -6,6 +6,12 @@
   * [开发REST服务和调用REST服务](develop-rest-service)
   * [使用配置中心](using-configuration)
   * [流量特征治理](using-governance)
+* 使用服务治理
+  * [服务治理概述](governance-introduction)
+  * [服务端限流](rate-limiting-server)
+  * [客户端容错](fault-client)
+  * [客户端熔断](circuit-breaker-client)
+  * [上报治理状态到CSE仪表盘](dashboard)
 * 生态集成
   * [集成和使用seata](using-seata)
 * 迁移改造问题
