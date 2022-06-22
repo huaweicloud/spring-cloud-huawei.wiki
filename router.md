@@ -1,0 +1,68 @@
+# 路由管理
+
+在微服务存在多个版本、多个实例的情况下，需要管理服务之间的路由，达到无损升级、应用拨测等业务目的。
+常见的路由管理场景包括灰度发布、蓝绿发布等。
+
+为了更好的描述Spring Cloud Huawei的路由管理，假设用户的使用如下典型的微服务架构：
+
+```text
+    Spring Cloud Gateway --> Consumer --> Provider
+```
+
+## 路由管理规则
+
+```yaml
+servicecomb:
+    routeRule:
+      Provider: |                              # 服务名
+        - precedence: 1                        # 优先级
+          match:                               # 请求匹配规则。0..N个，不配置表示匹配。
+            headers:                           # header 匹配
+              region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
+                exact: 'providerRegion'
+                caseInsensitive: false         # 区分大小写
+              type:         
+                regex: gray_[a-z]+             # java 正则表达式匹配
+                caseInsensitive: true          # 不区分大小写
+          route:                               # 路由规则
+            - weight: 20                       # 权重值
+              tags:
+                version: 1.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+            - weight: 80                       # 权重值
+              tags:
+                version: 2.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+        
+        - precedence: 2
+          route:
+            - weight: 20
+              tags:
+                x-group: red
+            - weight: 80
+              tags:
+                x-group: green
+```
+
+上述规则指定 Consumer 访问 Provider 的路由管理。当请求中包含 region 和 type 两个 header 的时候，将 80% 流量转发到 2.0.0 版本，
+将 10% 流量转发到 1.0.0 版本。 当请求中不包含上述 header 的时候， 将 80% 的流量转发到实例 tag 为 green 的实例， 20% 的流量转发到
+实例 tag 为 red 的实例。 
+
+## 如何配置实例的 tags
+
+默认包含 version 这 1 个 tag， 可以通过配置项给微服务实例增加 tag 。 
+
+```yaml
+instance-description.properties:
+  tag:
+    x-group: red
+```
+
+## Header 如何传递
+
+当外部请求进入系统的时候，请求的所有header会复制到`路由上下文`中，路由上下文会在调用链中以请求上下文的方式传递。当服务发起客户端请求的时候，
+客户端请求中的header会添加到`路由上下文`中，同时请求上下文也会添加到`路由上下文`中。 因此，在匹配header的时候，会有三个地方获取header：
+
+* 进入系统的请求的header。 比如用户通过浏览器请求Spring Cloud Gateway，Spring Cloud Gateway读取到的所有header。如果没有
+  Spring Cloud Gateway， 请求直接调用Consumer，那么就是Consumer读取到的所有header。 
+* 客户端请求的所有header。比如RestTemplate、Feign传递的header信息。
+* 请求上下文。详细参考[请求上下文][request-context]的介绍。 
+
