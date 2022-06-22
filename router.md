@@ -64,5 +64,5 @@ instance-description.properties:
 * 进入系统的请求的header。 比如用户通过浏览器请求Spring Cloud Gateway，Spring Cloud Gateway读取到的所有header。如果没有
   Spring Cloud Gateway， 请求直接调用Consumer，那么就是Consumer读取到的所有header。 
 * 客户端请求的所有header。比如RestTemplate、Feign传递的header信息。
-* 请求上下文。详细参考[请求上下文][request-context]的介绍。 
+* 请求上下文。详细参考[请求上下文](request-context)的介绍。 
 

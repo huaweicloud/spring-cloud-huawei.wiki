@@ -4,7 +4,7 @@
   * [配置POM依赖](deploy-pom-dependent)
   * [bootstrap.yml配置](bootstrap-deploy)
   * [开发REST服务和调用REST服务](develop-rest-service)
-  * [请求上下文][request-context]
+  * [请求上下文](request-context)
   * [使用配置中心](using-configuration)
   * [流量特征治理](using-governance)
 * 使用服务治理
@@ -12,7 +12,7 @@
   * [服务端限流](rate-limiting-server)
   * [客户端容错](fault-client)
   * [客户端熔断](circuit-breaker-client)
-  * [路由管理](router.md)
+  * [路由管理](router)
   * [上报治理状态到CSE仪表盘](dashboard)
   * [请求调用追踪日志](trace-log)
 * 生态集成
