@@ -1,8 +1,11 @@
 # bootstrap.yml配置
 
-bootstrap.yml指定了微服务的基本信息：应用ID，微服务名称，微服务版本(version)，环境(environment)；
-注册中心和配置中心信息：注册中心地址(discovery.address)，配置中心地址(config.serverAddr)、
-配置中心类型(config.serverType，CSE2.0推荐使用kie方式)。
+bootstrap.yml指定了应用程序启动必须的信息，这些信息通常无法通过配置中心下发，只能使用环境变量和配置文件
+进行配置。 bootstrap.yml的信息包括： 
+
+* 微服务的基本信息：应用ID，微服务名称，微服务版本(version)，环境(environment)；
+* 注册中心信息：注册中心地址及其参数。
+* 配置中心信息: 配置中心地址及其参数， 包括配置中心类型等。
 
 # 常规配置项及解释
 
@@ -24,42 +27,37 @@ bootstrap.yml指定了微服务的基本信息：应用ID，微服务名称，�
 
 # bootstrap.yml中配置注册中心、配置中心相关信息如下：
 
-```
+```yaml
 server:
   env: production
 spring:
   application:
-	# 微服务名称，本示例使用ServiceStage组件名称，建议修改为固定值，因为微服务名称会被客户端使用，不能轻易变化。
+	# 微服务名称，本示例使用ServiceStage组件名称，
+    # 建议修改为固定值，因为微服务名称会被客户端使用，不能轻易变化。
     name: basic-provider
   cloud:
     servicecomb:
       discovery:
-        enabled: true
-		# 实时监控发现的微服务是否有异常下线情况，完成剔除
-        watch: false
-		# 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，部署的时候，不用手工修改地址。
+		# 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改地址。
         address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
-		# 应用名称，本示例使用ServiceStage组件名称，建议修改为固定值，因为只有应用名称相同的微服务才能够相互发现，不能轻易变化。
+		# 应用名称，本示例使用ServiceStage组件名称，建议修改为固定值，
+        # 因为只有应用名称相同的微服务才能够相互发现，不能轻易变化。
         appName: ${CAS_APPLICATION_NAME:basic-application}
         serviceName: ${spring.application.name}
-		# 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，部署的时候，不用手工修改版本号，防止契约注册失败。
-        version: 0.0.1
+		# 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改版本号，防止契约注册失败。
+        version: ${CAS_INSTANCE_VERSION:0.0.1}
 		# 微服务向CSE发送心跳间隔时间，单位秒
         healthCheckInterval: 30
       config:
-		# 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，部署的时候，不用手工修改地址。
+		# 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改地址。
         serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
         serverType: kie
         kie:
-          customLabel: public# 默认值是public
+          customLabel: public # 默认值是public
           customLabelValue: default # 默认值是空字符串
-
-      # 开启安全验证需要增加的配置 Configure AK/SK credentials if needed. Default not enabled.
-      credentials:
-        enabled: false
-        accessKey: your ak
-        secretKey: your sk
-        akskCustomCipher: defau
 ```
 
 # （可选）配置安全认证参数credentials
