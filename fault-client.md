@@ -41,13 +41,7 @@ servicecomb:
   retry:
     AllOperation: |
       maxAttempts: 3
-
-spring:
-  cloud:
-    servicecomb:
-      loadbalancer:
-        provider:
-          retryOnSame: 1
+      retryOnSame: 1
 ```
 
 上述策略在consumer请求失败的情况下，会重试3次（不包括本次请求，即最多调用4次），第一次重试会使用请求发起

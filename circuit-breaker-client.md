@@ -25,8 +25,13 @@ consumer ------REST----X---> provider（instance1)
 
 ```yaml
 servicecomb:
+  matchGroup:
+    AllOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
   instanceIsolation:
-    default: |
+    AllOperation: |
       minimumNumberOfCalls: 10
       slidingWindowSize: 10
       slidingWindowType: COUNT_BASED
@@ -41,8 +46,14 @@ TIME_BASED。
 
 ```yaml
 servicecomb:
+  matchGroup:
+    PrivderAllOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+          serviceName: privder
   instanceIsolation:
-    provider: |
+    PrivderAllOperation: |
       minimumNumberOfCalls: 10
       slidingWindowSize: 10
       slidingWindowType: COUNT_BASED
@@ -58,3 +69,6 @@ servicecomb:
 
 集成Spring Cloud Huawei以后，默认集成了客户端熔断模块 `spring-cloud-starter-huawei-governance`，
 只需要通过配置开启具体的客户端熔断策略。
+
+客户端熔断是针对某个实例上面的业务，即如果这个实例访问该业务错误率超过限制，那么不再访问这个实例。
+如果其他实例改业务仍然可用，那么继续继续访问其他实例的接口。 
