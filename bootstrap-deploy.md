@@ -7,7 +7,7 @@ bootstrap.yml指定了应用程序启动必须的信息，这些信息通常无�
 * 注册中心信息：注册中心地址及其参数。
 * 配置中心信息: 配置中心地址及其参数， 包括配置中心类型等。
 
-# 常规配置项及解释
+## 常用配置项及含义
 
 | 配置项 | 含义 | 缺省值 | 备注 |
 | ---------- | ------------ | ----------- | ----------- |
@@ -25,33 +25,33 @@ bootstrap.yml指定了应用程序启动必须的信息，这些信息通常无�
 | spring.cloud.servicecomb.config.kie.customLabel | 自定义配置标签key | public | - |
 | spring.cloud.servicecomb.config.kie.customLabel | 自定义配置标签value | default | - |
 
-# bootstrap.yml中配置注册中心、配置中心相关信息如下：
+## bootstrap.yml中配置注册中心、配置中心相关信息如下：
 
 ```yaml
 server:
   env: production
 spring:
   application:
-	# 微服务名称，本示例使用ServiceStage组件名称，
+    # 微服务名称，本示例使用ServiceStage组件名称，
     # 建议修改为固定值，因为微服务名称会被客户端使用，不能轻易变化。
     name: basic-provider
   cloud:
     servicecomb:
       discovery:
-		# 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改地址。
         address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
-		# 应用名称，本示例使用ServiceStage组件名称，建议修改为固定值，
+        # 应用名称，本示例使用ServiceStage组件名称，建议修改为固定值，
         # 因为只有应用名称相同的微服务才能够相互发现，不能轻易变化。
         appName: ${CAS_APPLICATION_NAME:basic-application}
         serviceName: ${spring.application.name}
-		# 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改版本号，防止契约注册失败。
         version: ${CAS_INSTANCE_VERSION:0.0.1}
-		# 微服务向CSE发送心跳间隔时间，单位秒
+        # 微服务向CSE发送心跳间隔时间，单位秒
         healthCheckInterval: 30
       config:
-		# 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改地址。
         serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
         serverType: kie
@@ -60,7 +60,7 @@ spring:
           customLabelValue: default # 默认值是空字符串
 ```
 
-# （可选）配置安全认证参数credentials
+## （可选）配置安全认证参数credentials
 
 使用微服务引擎专享版，并且启用了安全认证，需要配置，其他场景可以跳过这个步骤。
 
@@ -111,7 +111,9 @@ org.springframework.cloud.bootstrap.BootstrapConfiguration=\
 com.huaweicloud.common.transport.MyCipherConfiguration
 ```
 
-# 服务监控watch
+## 常见问题
+
+### 专业版引擎不支持watch功能
 
 使用微服务引擎专业版，不能使用watch功能，需要在配置文件里面关闭，否则会周期性打印错误日志。服务中心设置watch=false。
 1.6.0-Hoxton及以上版本默认没有开启watch功能，需要时设置为true。
