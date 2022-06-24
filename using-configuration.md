@@ -70,3 +70,15 @@ value: |
 
 应用程序会发现2个配置项: cse.key1 = value1和cse.key2 = value2。
 
+# @Value结合@RefreshScope动态获取配置参数
+
+鉴于各项目对参数的统一管理及更新，对于项目接口需要实时获取配置参数，spring-cloud-huawei提供@Value注解方式去获取指定参数值，但是注意，如果需要获取的参数会实时更新，需要增加@RefreshScope动态刷新当前类中注解获取的配置数据，具体代码如下：
+
+```
+@RestController
+@RefreshScope
+public class ConsumerController {
+
+  @Value("${userName}")
+  private String userName;
+```
