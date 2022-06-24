@@ -81,4 +81,5 @@ public class ConsumerController {
 
   @Value("${userName}")
   private String userName;
+}
 ```
