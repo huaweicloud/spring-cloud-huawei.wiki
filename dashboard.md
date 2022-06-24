@@ -16,6 +16,31 @@
 实际上报的数据为准。 Spring Cloud Huawei当前的数据，基于[客户端熔断](circuit-breaker-client)和服务端
 熔断的状态上报。后续可能基于其他机制上报，不同上报机制，数据在语义上可能存在差异。
 
+## 开启客户端熔断和服务端熔断
+
+```yaml
+servicecomb:
+  matchGroup:
+    AllOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+  # 服务端熔断
+  circuitBreaker:
+    AllOperation: |
+      minimumNumberOfCalls: 5
+      slidingWindowSize: 10
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 20
+  # 客户端熔断
+  instanceIsolation:
+    AllOperation: |
+      minimumNumberOfCalls: 5
+      slidingWindowSize: 10
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 20
+```
+
 ## 配置仪表盘
 
 ```yaml
