@@ -13,6 +13,7 @@
   * [客户端容错](fault-client)
   * [客户端熔断](circuit-breaker-client)
   * [路由管理](router)
+  * [无损升级](hitless-upgrade)
   * [上报治理状态到CSE仪表盘](dashboard)
   * [请求调用追踪日志](trace-log)
 * 生态集成
