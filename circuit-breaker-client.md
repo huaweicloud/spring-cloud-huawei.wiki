@@ -65,6 +65,33 @@ servicecomb:
 ## Spring Cloud Gateway
 可以在 Spring Cloud Gateway 使用客户端熔断策略。
 
+## 客户端熔断其他参数及其默认值
+
+```yaml
+servicecomb:
+  instanceIsolation:
+    PrivderAllOperation: |
+      minimumNumberOfCalls: 100
+      slidingWindowSize: 100
+      slidingWindowType: TIME_BASED
+      failureRateThreshold: 50
+      slowCallRateThreshold: 100
+      waitDurationInOpenState: 60000
+      slowCallDurationThreshold: 60000
+      recordFailureStatus:
+        - 502
+        - 503
+      permittedNumberOfCallsInHalfOpenState: 10
+      forceClosed: false
+      forceOpen: false
+```
+
+## 错误检查方式
+
+可以配置 `recordFailureStatus` 来指定错误， 也可以通过自定义 `AbstractInstanceIsolationExtension`
+覆盖默认的 `SpringCloudInstanceIsolationExtension` 来定制错误异常检查机制。 默认的错误类型主要包括
+代表网络错误的异常，比如ConnectionException等。 
+
 ## 注意事项
 
 集成Spring Cloud Huawei以后，默认集成了客户端熔断模块 `spring-cloud-starter-huawei-governance`，
