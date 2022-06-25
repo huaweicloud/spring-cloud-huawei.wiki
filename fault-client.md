@@ -49,8 +49,31 @@ servicecomb:
 
 根据负载均衡策略选择新的实例，可能选择到请求发起的实例，具体取决于负载均衡策略和状态。
 
-## Spring Cloud Gateway
-可以在 Spring Cloud Gateway 使用客户端容错策略。
+## Spring Cloud Gateway 
+Spring Cloud Gateway 不能使用客户端容错策略，但是可以使用Spring Cloud Gateway自己实现的重试功能。
+
+```yaml
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: price
+          uri: lb://price
+          predicates:
+            - Path=/gateway/**
+          filters:
+            - name: governance
+            - name: Retry
+              args:
+                retries: 3
+                series: SERVER_ERROR
+```
+
+其中 `Retry` 这个 Filter 集成了Spring Cloud Gateway的重试功能，表示对于5XX错误，进行重试，
+最大尝试3次（注意包括第一次请求，和客户端容错策略不同）,Spring Cloud Gateway的重试不支持 `retryOnSame`
+设置，每次都会根据负载均衡策略选择一个新的实例。
+
+Spring Cloud Gateway自己实现的重试功能可以[参考代码](https://github.com/spring-cloud/spring-cloud-gateway/blob/main/spring-cloud-gateway-server/src/main/java/org/springframework/cloud/gateway/filter/factory/RetryGatewayFilterFactory.java)。
 
 ## 注意事项
 
