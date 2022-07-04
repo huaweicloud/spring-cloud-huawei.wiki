@@ -1,9 +1,9 @@
-# 集成和使用skywalking
+# 集成和使用SkyWalking
  
-Skywalking是一个国产的开源框架，支持Java、.Net、NodeJs等探针，数据存储支持Mysql、Elasticsearch等，跟Pinpoint一样采用字节码注入的方式实现代码的无侵入，探针采集数据粒度粗，但性能表现优秀，且对云原生支持，目前增长势头强劲，社区活跃,相关详细介绍可以参考[skywalking的官网](https://skywalking.apache.org/)。
-Skywalking是分布式系统的应用程序性能监视工具，专为微服务，云原生架构和基于容器（Docker，K8S,Mesos）架构而设计，它是一款优秀的APM（Application Performance Management）工具，包括了分布式追踪，性能指标分析和服务依赖分析等。
+SkyWalking是一个国产的开源框架，支持Java、.Net、NodeJs等探针，数据存储支持Mysql、Elasticsearch等，跟Pinpoint一样采用字节码注入的方式实现代码的无侵入，探针采集数据粒度粗，但性能表现优秀，且对云原生支持，目前增长势头强劲，社区活跃,相关详细介绍可以参考[SkyWalking的官网](https://skywalking.apache.org/)。
+SkyWalking是分布式系统的应用程序性能监视工具，专为微服务，云原生架构和基于容器（Docker，K8S,Mesos）架构而设计，它是一款优秀的APM（Application Performance Management）工具，包括了分布式追踪，性能指标分析和服务依赖分析等。
 
-其中Skywalking最大的特色就是非侵入式集成，所以您想在您的微服务中使用skywalking并不需要对您的代码进行修改，只需按如下几个步骤操作即可：
+其中SkyWalking最大的特色就是非侵入式集成，所以您想在您的微服务中使用SkyWalking并不需要对您的代码进行修改，只需按如下几个步骤操作即可：
 
 > 1.首先在网上下载skywalking的软件压缩包，本文示例中使用的是apache-skywalking-apm-es7-8.0.0.tar.gz，下载之后直接解压缩即可。
 
@@ -38,7 +38,7 @@ Skywalking是分布式系统的应用程序性能监视工具，专为微服务�
 > -Dskywalking.collector.backend_service=localhost:11800
 > -Dskywalking.agent.service_name=${YourPath}
 > ```
-> 其中YourPath是agent文件夹所在的路径，Your Application Name是该微服务在skywalkingUI界面上的名字。
+> 其中YourPath是agent文件夹所在的路径，Your Application Name是该微服务在SkyWalkingUI界面上的名字。
 
 >  4.然后下载mysql驱动，本文使用的是mysql-connector-java-5.1.46.jar，下载完成之后，将该jar包放到oap-libs下面。
 
