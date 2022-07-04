@@ -18,7 +18,7 @@
   * [请求调用追踪日志](trace-log)
 * 生态集成
   * [集成和使用Zuul网关](using-zuul) 
-  * [集成和使用skywalking](using-skywalking)
+  * [集成和使用SkyWalking](using-skywalking)
   * [集成和使用seata](using-seata)
 * 迁移改造问题
   * [迁移概述和迁移工具](https://github.com/huaweicse/migrator/wiki)
