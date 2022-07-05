@@ -20,6 +20,8 @@
   * [集成和使用Zuul网关](using-zuul) 
   * [集成和使用SkyWalking](using-skywalking)
   * [集成和使用seata](using-seata)
+  * [集成和使用xxl-job](using-xxl-job)
+  * [集成和使用elasticJob](using-elasticjob)
 * 迁移改造问题
   * [迁移概述和迁移工具](https://github.com/huaweicse/migrator/wiki)
   * [Nacos迁移到Spring Cloud Huawei](migrate-nacos-2-springcloud)
