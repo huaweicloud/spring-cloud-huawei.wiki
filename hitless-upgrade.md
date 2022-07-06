@@ -17,6 +17,7 @@ Spring Cloud Huawei优雅停止分为如下步骤：
   配置，默认是3秒。
 * 执行Spring Boot的注销过程，比如停止容器、销毁bean等。 
 
+如果通过容器部署应用，需要保证优雅停止逻辑被正常执行，参考[案例](https://www.51cto.com/article/672263.html)。 
 
 ## 客户端容错
 
