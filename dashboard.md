@@ -1,22 +1,65 @@
 # 上报治理状态到CSE仪表盘
 
+CSE仪表盘能够上报和展示如下数据：
+
+* CPU
+* 内存
+* 接口信息
+  * 名称(name)
+  * 每秒请求数(qps)
+  * 时延(latency)
+  * 请求总数(total)
+  * 错误总数(failure)
+  * 熔断器是否开启(isCircuitBreakerOpen)
+  * 熔断器熔断个数(shortCircuited)
+  * 熔断器错误计数(failure)
+  * 熔断器耗时请求计数(countTimeout)
+
+这是一个统一的表示模型，在不同的监控模型下，数据的含义存在差异。Spring Cloud Huawei提供了两种机制采集
+仪表盘数据。 
+
+* 基于请求的接口计数。这种方式计数的对象是接口，比如服务端收到的一个请求: `GET /hello`。
+* 基于熔断器的计数。这种方式计数的对象是熔断器，关于熔断器计数的说明参考下文。
+
+默认使用基于请求的接口计数采集仪表盘数据。可以通过下面的开关，动态的启用不同的计数机制。***注意***，需要保证只有一个计数机制开启，否则仪表盘
+数据显示会出现混乱。
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      dashboard:
+        invocationProviderEnabled: true ## 使用基于请求的接口计数
+        governanceProviderEnabled: false ## 使用基于熔断器的计数
+```
+
+## 基于请求的接口计数
+Spring Cloud Huawei默认开启了基于请求的接口计数，它提供了如下监控指标：
+
+* 名称(name): 接口名称，比如`GET /hello`
+* 每秒请求数(qps)：两个上报周期内平均每秒请求数
+* 时延(latency)：两个上报周期内每个请求的平均时延
+* 请求总数(total)：两个上报周期内请求总数
+* 错误总数(failure)：两个上报周期内错误总数
+
+## 基于熔断器的计数
+
 可以将[客户端熔断](circuit-breaker-client)和服务端熔断的状态上报到CSE仪表盘。
 通过仪表盘可以看到服务的如下状态：
 
-* 请求总数：微服务的总请求数，从启动开始计数。
-* 错误请求数：微服务的总错误请求数，从启动开始计数。错误数不包括熔断的请求数。
-* 错误率：错误请求数 / 请求总数
-* 时延：请求的平均时延
-* QPS: 请求总数 / 时延
-* 超时请求数：慢请求数量。
-* 熔断器状态：开启/关闭
-* 熔断请求数：熔断的请求数。
+* 名称(name): 熔断器名称。
+* 每秒请求数(qps)：两个上报周期内平均每秒请求数
+* 时延(latency)：两个上报周期内每个请求的平均时延
+* 请求总数(total)：两个上报周期内请求总数
+* 错误总数(failure)：两个上报周期内错误总数
+* 熔断器是否开启(isCircuitBreakerOpen)：当前上报周期熔断器是否开启
+* 熔断器熔断个数(shortCircuited)：当前上报周期熔断个数
+* 熔断器错误计数(failure): 当前上报周期熔断器错误计数
+* 熔断器耗时请求计数(countTimeout): 当前上报周期熔断器耗时请求计数
 
-***注意*** ：CSE仪表盘的指标描述和Spring Cloud Huawei实际的含义可能不同。 以Spring Cloud Huawei
-实际上报的数据为准。 Spring Cloud Huawei当前的数据，基于[客户端熔断](circuit-breaker-client)和服务端
-熔断的状态上报。后续可能基于其他机制上报，不同上报机制，数据在语义上可能存在差异。
+基于熔断器的计数需要先开启客户端熔断和服务端熔断，否则没有数据。
 
-## 开启客户端熔断和服务端熔断
+### 开启客户端熔断和服务端熔断
 
 ```yaml
 servicecomb:
@@ -40,6 +83,8 @@ servicecomb:
       slidingWindowType: COUNT_BASED
       failureRateThreshold: 20
 ```
+
+上述配置定义了客户端熔断器AllOperation和服务端熔断器AllOperation。 
 
 ## 配置仪表盘
 
