@@ -6,18 +6,18 @@
 在上游微服务开启如下配置：
 ```
 spring:
- cloud:
-  servicecomb:
-    loadbalancer:
-      rule: RoundRobin
+  cloud:
+    servicecomb:
+      loadbalancer:
+        rule: RoundRobin
 ```
 * Random
 在上游微服务开启如下配置：
 ```
 spring:
- cloud:
-  servicecomb:
-    loadbalancer:
-      rule: Random
+  cloud:
+    servicecomb:
+      loadbalancer:
+        rule: Random
 ```
 注：未添加该配置项默认是RoundRobin策略，读者可使用该[demo](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/canary)自行验证
