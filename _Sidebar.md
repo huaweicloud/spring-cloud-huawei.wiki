@@ -10,6 +10,7 @@
 * 使用服务治理
   * [服务治理概述](governance-introduction)
   * [服务端限流](rate-limiting-server)
+  * [负载均衡](load-balancing)
   * [客户端容错](fault-client)
   * [客户端熔断](circuit-breaker-client)
   * [路由管理](router)
