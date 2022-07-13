@@ -7,7 +7,7 @@
 ```
 spring:
  cloud:
-  servicecombs:
+  servicecomb:
     loadbalancer:
       rule: RoundRobin
 ```
@@ -16,7 +16,7 @@ spring:
 ```
 spring:
  cloud:
-  servicecombs:
+  servicecomb:
     loadbalancer:
       rule: Random
 ```
