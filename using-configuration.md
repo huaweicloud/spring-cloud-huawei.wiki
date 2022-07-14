@@ -21,6 +21,8 @@ file2.yaml: |
 ```
 应用程序中会发现4个配置项：cse.example.key1=value1，cse.example.key2=value2，cse.example.key3=value3和cse.example.key4=value4。
 
+
+
 # 微服务引擎2.0
 
 微服务引擎2.0使用kie作为配置中心。微服务默认会读取配置中心应用配置、服务配置、自定义配置。应用配置指环境、应用和微服务相同的配置；服务配置指环境、应用、微服务名称和微服务相同的配置。微服务可以在配置文件中指定一个特定的label及label值，自定义配置指label及label值与微服务相同的配置。简单的场景，可以使用应用级配置和服务级配置。应用级配置被该应用下的所有微服务共享，是公共配置；服务级配置只对具体微服务生效，是独享配置。复杂的场景，可以通过使用customLabel和customLabelValue来定义配置。例如某些配置，是对所有应用共享的，那么就可以使用这个机制。在配置文件增加如下配置（以Spring Cloud为例）：
@@ -35,7 +37,7 @@ spring:
           customLabelValue: default # 默认值是空字符串
 ```
 
-只要配置项带有public标签，并且标签值为default，这些配置项就会对该微服务生效。把配置中心当成数据库的一个表tbl_configurations，key是主键，每个label 都是属性。客户端会根据如下3个条件查询配置：
+只要配置项带有public标签，并且标签值为default，这些配置项就会对该微服务生效。把配置中心当成数据库的一个表tbl_configurations，key是主键，每个label 都是属性。客户端每次会根据如下3个条件查询配置：
 
 * 自定义配置
 
@@ -69,6 +71,69 @@ value: |
 ```
 
 应用程序会发现2个配置项: cse.key1 = value1和cse.key2 = value2。
+
+# 配置组合最佳实践：
+
+* 当前微服务仅需单个文件配置，推荐使用服务级，在cse对应微服务配置服务级配置项即可，这样保证配置不被污染，配置示例如下：
+
+```
+spring:
+  cloud:
+    servicecomb:
+      config:
+        serverAddr: 127.0.0.1:30110
+        serverType: kie
+```
+
+* 当前微服务需要的公共配置参数仅对当前应用下所有微服务使用，推荐使用应用级+服务级配置组合，公共配置项放应用级，当前微服务私有配置放服务级，在cse对应微服务配置应用级、服务级配置项即可，配置示例如下：
+
+```
+spring:
+  cloud:
+    servicecomb:
+      config:
+        serverAddr: 127.0.0.1:30110
+        serverType: kie
+```
+
+配置参数示例如下：
+  yaml格式下：服务级配置内容redisAddress: 127.0.0.1;应用级配置内容zkAddress: 127.0.0.2，微服务从配置中心可以获取到：[{redisAddress:127.0.0.1},{zkAddress:127.0.0.2}]
+
+
+* 当前微服务需要的公共配置参数对所有微服务可见，推荐自定义配置+服务级配置组合，公共配置项放自定义配置，当前微服务私有配置放服务级，在cse对应微服务配置服务级、自定义配置项即可，配置示例如下：
+
+```
+spring:
+  cloud:
+    servicecomb:
+      config:
+        serverAddr: 127.0.0.1:30110
+        serverType: kie
+		kie:
+          customLabel: public# 默认值是public
+          customLabelValue: default # 默认值是空字符串
+```
+
+配置参数示例如下：
+  yaml格式下：服务级配置内容redisAddress: 127.0.0.1;自定义配置A，标签key=public，value=default，配置内容:zkAddress: 127.0.0.2，微服务从配置中心可以获取到：[{redisAddress:127.0.0.1},{zkAddress:127.0.0.2}]
+  
+  
+* 当前微服务需要的公共配置参数对所有微服务可见，且分布在多个配置文件中，则创建的多个配置项中的自定义标签key、value相同，customLabel不支持逗号拼接。
+
+```
+spring:
+  cloud:
+    servicecomb:
+      config:
+        serverAddr: 127.0.0.1:30110
+        serverType: kie
+		kie:
+          customLabel: public# 默认值是public
+          customLabelValue: default # 默认值是空字符串
+```
+
+配置参数示例如下：
+  yaml格式下：自定义配置B，标签key=public，value=default，配置内容:redisAddress: 127.0.0.1;自定义配置A，标签key=public，value=default，配置内容:zkAddress: 127.0.0.2，微服务从配置中心可以获取到：[{redisAddress:127.0.0.1},{zkAddress:127.0.0.2}]
 
 # @Value结合@RefreshScope动态获取配置参数
 
