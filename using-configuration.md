@@ -126,8 +126,8 @@ spring:
     servicecomb:
       config:
         serverAddr: 127.0.0.1:30110
-        serverType: kie
-	    kie:
+		serverType: kie
+        kie:
           customLabel: public# 默认值是public
           customLabelValue: default # 默认值是空字符串
 ```
