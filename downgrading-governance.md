@@ -40,7 +40,7 @@ servicecomb:
 ```
 当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为507的FaultInjectionException,默认降级开启的配置是false。
 
-2  关闭降级， 配置如下：
+2.  关闭降级， 配置如下：
 ```yaml
 spring:
   cloud:
