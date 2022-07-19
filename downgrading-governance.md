@@ -46,8 +46,16 @@ spring:
         fallback:
           enabled: true
 ```
-当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为500的FaultInjectionException。
+```yaml
+servicecomb:
+  faultInjection:
+    lbcdwfw: |
+      type: abort
+      percentage: 100
+      errorCode: 507
+```
+当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为507的FaultInjectionException。
 
 
 ***
-以上描述可以在此[demo](https://github.com/apache/servicecomb-java-chassis/blob/master/governance/src/test/java/org/apache/servicecomb/governance/FaultInjectionTest.java)中进行验证
+从降级治理规则的配置可以看出，降级治理的原理其实是利用了servicecomb中[故障注入](https://huaweicse.github.io/servicecomb-java-chassis-doc/java-chassis/zh_CN/references-handlers/fault-injection.html)abort模式中的百分百报错。
