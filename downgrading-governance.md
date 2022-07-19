@@ -2,7 +2,7 @@
 
 当微服务请求量过大，导致服务器压力承受不住，我们可以选择暂时拒绝客户端的请求来实现微服务降级治理。
 
-[spring-cloud-huawei](https://github.com/huaweicloud/spring-cloud-huawei)采用如下方式来实现这两种功能。
+[spring-cloud-huawei](https://github.com/huaweicloud/spring-cloud-huawei)采用如下方式来实现这种功能。
 
 ## 治理策略
 治理策略分两部分进行描述，一部分描述降级标记， 一部分描述治理规则。
