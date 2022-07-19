@@ -2,7 +2,7 @@
 
 当微服务请求量过大，导致服务器压力承受不住，我们可以选择拒绝一些请求或者延缓一些请求的响应时间来实现微服务降级治理。
 
-[spring-cloud-huawei](https://github.com/huaweicloud/spring-cloud-huawei)采用了abort和delay这两种模式来实现这两种功能。
+[spring-cloud-huawei](https://github.com/huaweicloud/spring-cloud-huawei)采用如下方式来实现这两种功能。
 
 ## 治理策略
 治理策略分两部分进行描述，一部分描述降级标记， 一部分描述治理规则。
@@ -16,14 +16,10 @@ servicecomb:
       matches:
         - apiPath:
             exact: "/login"
-          method:
-            - POST
-        - headers:
-          Authentication: 
-            prefix: Basic
+          servicename: "yourServiceName"
 
 ```
-示例定义了一个流量特征userLoginAction，如果流量的apiPath=/login&method=POST， 或者请求头Authentication=Basic*，那么认为这个流量是一个登录操作。
+示例定义了一个流量特征userLoginAction，如果流量的apiPath=/login， 并且请求的下游微服务名字是yourServiceName，那么认为这个流量是一个需要降级治理的操作。
 
 
 一个流量对应一个Key，userLoginAction为Key的名称。 一个流量可以定义多个标记规则，每个标记规则里面可以定义apiPath，method，headers匹配规则。 不同标记规则是或的关系，匹配规则是与的关系。
@@ -41,27 +37,16 @@ servicecomb:
 不同的框架和应用层，提取信息的方式不一样。实现层通过将特征映射到GovernanceRequest来屏蔽差异。使得在不同的框架、不同的应用层都可以使用治理。
 
 ### 降级规则
-**delay模式：**
-```yaml
-servicecomb:
-  faultInjectDelay:
-    userLoginAction: |
-      delayTime: 2S
-      type: delay
-      percentage: 100
-```
-以上配置示例是上面降级标记的接口在请求时会有100%的几率被延时响应。
 
-**abort模式：**
 ```yaml
-servicecomb:
-  faultInjectDelay:
-    userLoginAction: |
-      errorcode: 500
-      type: abort
-      percentage: 60
+spring:
+  cloud:
+    servicecomb: 
+      discovery:
+        fallback:
+          enabled: true
 ```
-以上配置示例是上面降级标记的接口在请求时会有60%的几率被阻拦并返回错误码为500的FaultInjectionException。
+当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为500的FaultInjectionException。
 
 
 ***
