@@ -21,32 +21,38 @@ consumer ------REST---|   provider（instance1)
 降级标记与其他微服务治理是同样配置，在本文中不多加描述，详情可以参考[服务端限流](https://github.com/huaweicloud/spring-cloud-huawei/wiki/rate-limiting-server)
 
 ### 降级规则
+降级治理有两种治理策略：ThrowException和ReturnNull。
 1. 开启降级， 配置如下：
-```yaml
-spring:
-  cloud:
-    servicecomb: 
-      discovery:
-        fallback:
-          enabled: true
-```
 ```yaml
 servicecomb:
   faultInjection:
     lbcdwfw: |
       type: abort
       percentage: 100
-      errorCode: 507
+      fallbackType: ThrowException
+      forceClosed: false
 ```
-当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为507的FaultInjectionException,默认降级开启的配置是false。
+当上述配置开启时降级标记的接口在请求时会被阻拦并返回错误码为500的FaultInjectionException。
+
+```yaml
+servicecomb:
+  faultInjection:
+    lbcdwfw: |
+      type: abort
+      percentage: 100
+      fallbackType: ReturnNull
+      forceClosed: false
+```
+当上述配置开启时降级标记的接口在请求时会被阻拦并直接返回null，fallbackType默认值是ThrowException。
 
 2.  关闭降级， 配置如下：
 ```yaml
-spring:
-  cloud:
-    servicecomb: 
-      discovery:
-        fallback:
-          enabled: false
+servicecomb:
+  faultInjection:
+    lbcdwfw: |
+      type: abort
+      percentage: 100
+      fallbackType: ReturnNull
+      forceClosed: true
 ```
-治理规则可以注释掉也可以不管。
+从上述条件可以看出forceClosed是控制降级治理的开关，只要为true降级治理就会被关闭，默认值为false,也就是说即使未配置该配置降级治理默认生效。
