@@ -9,7 +9,7 @@
   * [流量特征治理](using-governance)
 * 使用服务治理
   * [服务治理概述](governance-introduction)
-  * [客户端降级](downgrading-governance)
+  * [客户端降级](client-degrade)
   * [服务端限流](rate-limiting-server)
   * [负载均衡](load-balancing)
   * [客户端容错](fault-client)
