@@ -9,13 +9,14 @@
   * [流量特征治理](using-governance)
 * 使用服务治理
   * [服务治理概述](governance-introduction)
-  * [客户端降级](client-degrade)
   * [服务端限流](rate-limiting-server)
   * [负载均衡](load-balancing)
+  * [客户端降级](client-degrade)
   * [客户端容错](fault-client)
   * [客户端熔断](circuit-breaker-client)
   * [路由管理](router)
   * [无损升级](hitless-upgrade)
+  * [快速失败](fail-fast)
   * [上报治理状态到CSE仪表盘](dashboard)
   * [请求调用追踪日志](trace-log)
 * 生态集成
