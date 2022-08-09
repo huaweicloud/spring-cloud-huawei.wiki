@@ -140,16 +140,14 @@ spring:
         fileSource: x.yaml,y.yaml
 ```
 
-## （可选）配置安全认证参数credentials
+## 配置 RBAC
 
-使用微服务引擎专享版，并且启用了安全认证，需要配置，其他场景可以跳过这个步骤。
+CSE专享版提供了RBAC认证功能，可以对微服务之间的访问、配置查询进行细粒度的授权。
 
 微服务引擎开启了安全认证之后，所有调用的API都需要先获取token才能调用，认证流程请参考[服务中心RBAC说明](https://service-center.readthedocs.io/en/latest/user-guides/rbac.html)。
 
 使用安全认证首先需要从微服务引擎获取用户名和密码，然后在配置文件中增加如下配置。和配置AK/SK一样，password默认明文存储，
 开发者可以自定义password的加密存储算法。
-
-使用RBAC功能，需要1.6.0-Hoxton及以上版本。
 
 * 明文方法
 

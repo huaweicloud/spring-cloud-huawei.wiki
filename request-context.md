@@ -45,3 +45,20 @@ context.putContext(InvocationContext.CONTEXT_TRACE_ID, InvocationContext.generat
   在同一个线程中。 目前不支持 WebFlux 方式获取上下文。 
 
 
+## 将请求 header 或者 query 设置到上下文中
+
+很多场景需要从系统外部传递一些信息，比如JS端生成trace-id， 需要将trace-id在整个请求过程中传递。 可以在网关或者微服务
+应用配置哪些 header 或者 query 参数需要添加到上下文中，并指定上下文的键名称。
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      context:
+        headerContextMapper:
+          header-context: x-header-context
+          trace-id: x-trace-id
+        queryContextMapper:
+          query-context: x-query-context
+          trace-id: x-trace-id
+```
