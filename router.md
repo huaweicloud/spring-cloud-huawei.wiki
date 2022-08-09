@@ -15,15 +15,15 @@
 servicecomb:
     routeRule:
       Provider: |                              # 服务名
-        - precedence: 1                        # 优先级
+        - precedence: 1                        # 优先级，数字越大，优先级越高。
           match:                               # 请求匹配规则。0..N个，不配置表示匹配。
             headers:                           # header 匹配
               region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
                 exact: 'providerRegion'
-                caseInsensitive: false         # 区分大小写
+                caseInsensitive: false         # 不区分大小写
               type:         
                 regex: gray_[a-z]+             # java 正则表达式匹配
-                caseInsensitive: true          # 不区分大小写
+                caseInsensitive: true          # 区分大小写
           route:                               # 路由规则
             - weight: 20                       # 权重值
               tags:
