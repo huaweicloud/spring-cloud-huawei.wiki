@@ -106,9 +106,9 @@ spring:
         # 主要用于网关，并且spring.cloud.gateway.discovery.locator.enabled=true的场景
         # 开启后定期查询微服务列表
         enableServicePolling: false
-        # 是否更加注册中心信息路由
+        # 是否根据数据中心信息进行路由，优先转发到接近的数据中心。需要每个实例配置数据中心信息。
         enabledZoneAware: false
-        #  注册中心信息
+        #  数据中心信息
         datacenter:
           name: x
           region: y
