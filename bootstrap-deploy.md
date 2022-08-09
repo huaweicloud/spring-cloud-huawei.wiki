@@ -3,61 +3,141 @@
 bootstrap.yml指定了应用程序启动必须的信息，这些信息通常无法通过配置中心下发，只能使用环境变量和配置文件
 进行配置。 bootstrap.yml的信息包括： 
 
-* 微服务的基本信息：应用ID，微服务名称，微服务版本(version)，环境(environment)；
+* 微服务的基本信息：应用名称，微服务名称，微服务版本，环境，其他属性。
+* 微服务实例的基本信息：初始状态，其他属性。
 * 注册中心信息：注册中心地址及其参数。
 * 配置中心信息: 配置中心地址及其参数， 包括配置中心类型等。
 
-## 常用配置项及含义
-
-| 配置项 | 含义 | 缺省值 | 备注 |
-| ---------- | ------------ | ----------- | ----------- |
-| server.env | 服务环境  | -  | production，development等 |
-| spring.cloud.servicecomb.discovery.enabled | 是否支持服务发现 | true | - |
-| spring.cloud.servicecomb.discovery.watch | 是否实时监控 | false | 服务发现中的服务变化会实时通知该服务 |
-| spring.cloud.servicecomb.discovery.address | 注册中心地址 | - | - |
-| spring.cloud.servicecomb.discovery.appName | 应用名称 | default | - |
-| spring.cloud.servicecomb.discovery.serviceName | 服务名称 | - | - |
-| spring.cloud.servicecomb.discovery.version | 微服务版本 | - | - |
-| spring.cloud.servicecomb.discovery.healthCheckInterval | 心跳间隔时间 | 15 | 单位：秒 |
-| spring.cloud.servicecomb.config.enabled | 是否使用配置中心 | true | - |
-| spring.cloud.servicecomb.config.serverAddr | 配置中心地址 | - | - |
-| spring.cloud.servicecomb.config.serverType | 配置中心类型 | config-center | CSE2.0需要设置为kie |
-| spring.cloud.servicecomb.config.kie.customLabel | 自定义配置标签key | public | - |
-| spring.cloud.servicecomb.config.kie.customLabel | 自定义配置标签value | default | - |
-
-## bootstrap.yml中配置注册中心、配置中心相关信息如下：
+## bootstrap.yml 推荐配置
 
 ```yaml
-server:
-  env: production
 spring:
   application:
-    # 微服务名称，本示例使用ServiceStage组件名称，
-    # 建议修改为固定值，因为微服务名称会被客户端使用，不能轻易变化。
+    # 微服务名称
     name: basic-provider
   cloud:
     servicecomb:
+      # 微服务的基本信息
+      service:
+        # 微服务名称，和spring.application.name保持一致。
+        name: ${spring.application.name}
+        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改版本号，防止契约注册失败。
+        version: ${CAS_INSTANCE_VERSION:0.0.1}
+        # 应用名称。默认情况下只有应用名称相同的微服务之间才可以相互发现。
+        application: basic-application
+        # 环境名称。只有环境名称相同的微服务之间才可以相互发现。
+        # 可以取值 development, testing, acceptance, production
+        environment: production
+      # 注册发现相关配置         
       discovery:
         # 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改地址。
         address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
-        # 应用名称，本示例使用ServiceStage组件名称，建议修改为固定值，
-        # 因为只有应用名称相同的微服务才能够相互发现，不能轻易变化。
-        appName: ${CAS_APPLICATION_NAME:basic-application}
-        serviceName: ${spring.application.name}
-        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
-        # 部署的时候，不用手工修改版本号，防止契约注册失败。
-        version: ${CAS_INSTANCE_VERSION:0.0.1}
         # 微服务向CSE发送心跳间隔时间，单位秒
-        healthCheckInterval: 30
+        healthCheckInterval: 10
+        # 拉取实例的轮询时间，单位毫秒
+        pollInterval: 15000
+        # 优雅停机设置。优雅停机后，先从注册中心注销自己。这个时间表示注销自己后等待的时间，这个时间后才退出。
+        waitTimeForShutDownInMillis: 15000
       config:
         # 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改地址。
         serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
         serverType: kie
+        # 自定义配置
         kie:
+          customLabel: ${spring.application.name}
+          customLabelValue: ${INSTANCE_TAG:default}
+```
+
+## bootstrap.yml 常用配置参考
+
+```yaml
+spring:
+  application:
+    # 微服务名称
+    name: basic-provider
+  cloud:
+    servicecomb:
+      # 微服务的基本信息
+      service:
+        # 微服务名称，和spring.application.name保持一致。
+        name: ${spring.application.name}
+        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改版本号，防止契约注册失败。
+        version: ${CAS_INSTANCE_VERSION:0.0.1}
+        # 应用名称。默认情况下只有应用名称相同的微服务之间才可以相互发现。
+        application: basic-application
+        # 环境名称。只有环境名称相同的微服务之间才可以相互发现。
+        environment: 
+        description: example service definition
+        properties:
+          x-example-1: example-1
+          x-example-2: example-2
+      # 微服务实例的基本信息
+      instance:
+        # 微服务注册的时候的初始状态
+        initialStatus: UP
+        properties:
+          x-example-1: example-1
+          x-example-2: example-2
+      # 注册发现相关配置     
+      discovery:
+        # 是否启用注册发现
+        enabled: true
+        # 是否启用实例更新消息推送
+        watch: false
+        # 注册中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改地址。
+        address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
+        # 微服务向CSE发送心跳间隔时间，单位秒
+        healthCheckInterval: 30
+        # 发送心跳的连接超时时间
+        healthCheckRequestTimeout: 5000
+        # 拉取实例的轮询时间，单位毫秒
+        pollInterval: 15000
+        # 优雅停机设置。优雅停机后，先从注册中心注销自己。这个时间表示注销自己后等待的时间，这个时间后才退出。
+        waitTimeForShutDownInMillis: 15000
+        # 配置该服务是否允许被跨应用调用
+        allowCrossApp: false
+        # 注册中心的发布地址。默认可以不配置，自动从可用IP中取一个。
+        publishAddress:
+        # 主要用于网关，并且spring.cloud.gateway.discovery.locator.enabled=true的场景
+        # 开启后定期查询微服务列表
+        enableServicePolling: false
+        # 是否更加注册中心信息路由
+        enabledZoneAware: false
+        #  注册中心信息
+        datacenter:
+          name: x
+          region: y
+          availableZone: z
+      config:
+        # 是否启用动态配置
+        enabled: true
+        # 启动的时候，如果无法拉取配置，是否启动失败
+        firstPullRequired: true
+        # 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
+        # 部署的时候，不用手工修改地址。
+        serverAddr: ${PAAS_CSE_CC_ENDPOINT:http://127.0.0.1:30110}
+        # 配置中心类型，支持 kie 和 config-center
+        serverType: kie
+        kie:
+          # 是否开启长轮询
+          enableLongPolling: true
+          # 长轮询的等待时间，这个参数会传递给配置中心，如果没有配置变化，配置中心会等待这个时间才返回。
+          pollingWaitTimeInSeconds: 10
+          # 非长轮询情况下，配置刷新周期，单位毫秒.
+          refreshIntervalInMillis: 15000
           customLabel: public # 默认值是public
           customLabelValue: default # 默认值是空字符串
+        configCenter:
+          # 配置刷新周期，单位毫秒
+          refreshInterval: 15000
+        # 在配置中心为config-center时，不支持yaml格式。可以将一些配置项的值作为yaml格式的文本，并将
+        # 文本内容解析为yaml，通过这种方式间接的实现支持yaml格式配置。
+        fileSource: x.yaml,y.yaml
 ```
 
 ## （可选）配置安全认证参数credentials
@@ -110,20 +190,3 @@ public class MyCipherConfiguration {
 org.springframework.cloud.bootstrap.BootstrapConfiguration=\
 com.huaweicloud.common.transport.MyCipherConfiguration
 ```
-
-## 常见问题
-
-### 专业版引擎不支持watch功能
-
-使用微服务引擎专业版，不能使用watch功能，需要在配置文件里面关闭，否则会周期性打印错误日志。服务中心设置watch=false。
-1.6.0-Hoxton及以上版本默认没有开启watch功能，需要时设置为true。
-
-```
-spring:
-  cloud:
-    servicecomb:
-      discovery:
-        watch: false
-```
-
-
