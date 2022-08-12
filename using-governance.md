@@ -256,8 +256,8 @@ servicecomb:
 
 ```yaml
 servicecomb:
-  bulkhead:
-    instanceBulkhead: |
+  instanceBulkhead:
+    userLoginAction: |
       maxConcurrentCalls: 1000
       maxWaitDuration: 0
       services: helloService
