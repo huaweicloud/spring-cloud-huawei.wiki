@@ -30,4 +30,5 @@
   * [Nacos迁移到Spring Cloud Huawei](migrate-nacos-2-springcloud)
   * [HSF-Dubbo-RPC改造为Spring-Cloud序列化问题](migrate-hsf-2-springcloud-serialization)
 * 常见问题
+  * [升级常见问题](problems-upgrade)
   * [注册契约失败](faq-swagger-register)
