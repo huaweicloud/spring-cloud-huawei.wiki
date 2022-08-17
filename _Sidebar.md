@@ -10,10 +10,12 @@
 * 使用服务治理
   * [服务治理概述](governance-introduction)
   * [服务端限流](rate-limiting-server)
+  * [服务端隔离仓](bulkhead-server.md)
   * [负载均衡](load-balancing)
   * [客户端降级](client-degrade)
   * [客户端容错](fault-client)
   * [客户端熔断](circuit-breaker-client)
+  * [客户端隔离仓](bulkhead-client)
   * [路由管理](router)
   * [无损升级](hitless-upgrade)
   * [快速失败](fail-fast)
