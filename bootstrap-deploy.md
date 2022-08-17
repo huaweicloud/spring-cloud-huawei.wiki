@@ -13,7 +13,7 @@ bootstrap.yml指定了应用程序启动必须的信息，这些信息通常无�
 ```yaml
 spring:
   application:
-    # 微服务名称
+    # 微服务名称。 微服务名称定义好以后，后续不能变更。
     name: basic-provider
   cloud:
     servicecomb:
@@ -25,7 +25,7 @@ spring:
         # 部署的时候，不用手工修改版本号，防止契约注册失败。
         version: ${CAS_INSTANCE_VERSION:0.0.1}
         # 应用名称。默认情况下只有应用名称相同的微服务之间才可以相互发现。
-        application: basic-application
+        application: ${CAS_APPLICATION_NAME:basic-application}
         # 环境名称。只有环境名称相同的微服务之间才可以相互发现。
         # 可以取值 development, testing, acceptance, production
         environment: production
@@ -49,6 +49,8 @@ spring:
         kie:
           customLabel: ${spring.application.name}
           customLabelValue: ${INSTANCE_TAG:default}
+        # 自定义配置，使用文本的key/value配置项作为yaml格式配置
+        fileSource: governance.yaml,application.yaml
 ```
 
 ## bootstrap.yml 常用配置参考

@@ -4,7 +4,7 @@
 基础设施已经由微服务平台和微服务框架实现了，从开发者而言，微服务的应用架构、使用的技术栈
 都变得更加简单。
 
-[Spring Cloud Huawei Samples][Spring Cloud Huawei Samples] 提供了一个典型的微服务架构应用，
+[Spring Cloud Huawei Basic Samples][Spring Cloud Huawei Samples] 提供了一个典型的微服务架构应用，
 它包括微服务网关、微服务提供者和微服务消费者三个微服务。通过下载该项目，就实现了快速搭建
 具备简单功能的微服务应用。
 
@@ -24,30 +24,11 @@ spring:
       routes:
         - id: consumer
           uri: lb://basic-consumer
-          filters:
-            - name: governance
           predicates:
             - Path=/**
 ```
 
-该路由规则将所有请求 `/**` 转发到 `basic-consumer` 微服务。 并启用了服务治理，在filters里面配置。 
-Spring Cloud Huawei提供的服务治理名称为 `governance`。 
-
-本示例启用了服务治理，并配置了简单的流控规则：
-
-```
-servicecomb:
-  matchGroup:
-    allOperation: |
-      matches:
-        - apiPath:
-            prefix: "/"
-  rateLimiting:
-    allOperation: |
-      rate: 100
-```
-
-流控规则限制所有请求的流量是100TPS。
+该路由规则将所有请求 `/**` 转发到 `basic-consumer` 微服务。
 
 ## 微服务提供者
 
@@ -102,6 +83,95 @@ public class ConsumerController {
   }
 }
 ```
+
+## 服务治理
+服务治理通常应对如下一些场景：
+
+```text
+场景一：微服务A调用微服务B，其中B有B1、B2、B3…多个实例，其中B1由于节点性能原因，响应比较慢。如果B业务访问非常频繁，系统总体表现出断断续续，用户体验非常差。
+```
+
+```text
+场景二：微服务A调用微服务B，其中B有B1、B2、B3…多个实例，其中B1由于业务代码错误，产生OOM，被管理面杀死并重启。由于B1被杀死的时候，没有执行优雅停机，微服务A还缓存了B1的地址，访问B1会导致超时。在高并发情况下，访问B1的请求会快速占满线程池里面的所有线程，系统表现为整体不可用。
+```
+
+```text
+场景三：微服务A调用微服务B，其中B有B1、B2、B3…多个实例，现在扩容一个实例Bi，由于Bi刚刚启动，需要初始化连接、数据库等资源，处理请求较慢，不能够像其他实例一样处理同等流量的请求。需要给Bi分配少量的流量，给其他实例分配更多的流量。
+```
+
+为了应对这些场景，在微服务网关启用了服务端流控、客户端熔断、客户端隔离仓等治理手段；
+
+```yaml
+## 服务治理配置
+servicecomb:
+  matchGroup:
+    allOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+  rateLimiting:
+    ## 限流器每10毫秒允许通过100个请求，如果一个请求超过1000毫秒没有获取到
+    ## 许可，将被拒绝
+    allOperation: |
+      rate: 100
+      limitRefreshPeriod: 10
+      timeoutDuration: 1000
+  instanceIsolation:
+    ## 熔断器错误率达到50%或者耗时请求达到100%，将开启。
+    ## 开启时间为5000毫秒，然后会放通10个请求。
+    allOperation: |
+      minimumNumberOfCalls: 10
+      slidingWindowSize: 20
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 50
+      slowCallRateThreshold: 100
+      slowCallDurationThreshold: 1000
+      waitDurationInOpenState: 5000
+      permittedNumberOfCallsInHalfOpenState: 10
+  instanceBulkhead:
+    ## 隔离仓限制正在处理的请求数为20个，新来的请求等待1000毫秒没有获取到
+    ## 许可，将被拒绝。
+    allOperation: |
+      maxConcurrentCalls: 20
+      maxWaitDuration: 1000
+```
+
+在微服务启用了客户端容错、客户端熔断、客户端隔离仓等治理手段。
+
+```yaml
+## 服务治理配置
+servicecomb:
+  matchGroup:
+    allOperation: |
+      matches:
+        - apiPath:
+            prefix: "/"
+  retry:
+    ## 重试器最多重试2次，并且尽可能选择不同于失败的实例进行重试。
+    allOperation: |
+      maxAttempts: 2
+      retryOnSame: 0
+  instanceIsolation:
+    ## 熔断器错误率达到50%或者耗时请求达到100%，将开启。
+    ## 开启时间为5000毫秒，然后会放通10个请求。
+    allOperation: |
+      minimumNumberOfCalls: 10
+      slidingWindowSize: 20
+      slidingWindowType: COUNT_BASED
+      failureRateThreshold: 50
+      slowCallRateThreshold: 100
+      slowCallDurationThreshold: 1000
+      waitDurationInOpenState: 5000
+      permittedNumberOfCallsInHalfOpenState: 10
+  instanceBulkhead:
+    ## 隔离仓限制正在处理的请求数为20个，新来的请求等待1000毫秒没有获取到
+    ## 许可，将被拒绝。
+    allOperation: |
+      maxConcurrentCalls: 20
+      maxWaitDuration: 1000
+```
+
+在特殊的复杂场景服务端隔离仓等治理手段也会被使用并且需要结合实际业务运营情况动态调整。 
 
 ## 请求过程
 
