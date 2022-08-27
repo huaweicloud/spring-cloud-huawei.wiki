@@ -48,12 +48,15 @@ servicecomb:
 
 ## 如何配置实例的 tags
 
-默认包含 version 这 1 个 tag， 可以通过配置项给微服务实例增加 tag 。 
+默认包含 version 这 1 个 tag， 不需要定义。 其他tag可以通过配置项给微服务实例增加属性。 
 
 ```yaml
-instance-description.properties:
-  tag:
-    x-group: red
+spring:
+  cloud:
+    servicecomb:
+      instance:
+        properties:
+          x-group: red
 ```
 
 ## Header 如何传递
