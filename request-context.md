@@ -10,7 +10,7 @@
 
 在Spring Cloud Gateway添加一个上下文信息，可以在Consumer和Provider获取到上下文。
 
-## 添加和读取上下文
+## WebMVC 添加和读取上下文
 
 可以通过如下代码获取和添加上下文
 
@@ -22,28 +22,27 @@ context.getContext(InvocationContext.CONTEXT_TRACE_ID);
 context.putContext(InvocationContext.CONTEXT_TRACE_ID, InvocationContext.generateTraceId());
 ```
 
-## 安全使用上下文
+## WebFlux 添加和读取上下文
 
-请求上下文通常采用ThreadLocal的方式传递。ThreadLocal在异步情况下，可能会存在丢失，在使用
-上下文的时候，需要注意使用的场景。 
+在 `WebFilter` 中可以通过如下代码获取和添加上下文
 
-* Spring Cloud Gateway
-    
-    可以在 `PreGlobalFilter` 和 `PostGlobalFilter` 中安全使用上下文。 
+```java
+InvocationContext context = exchange.getAttribute(InvocationContextHolder.ATTRIBUTE_KEY);
+// 读取
+context.getContext(InvocationContext.CONTEXT_TRACE_ID);
+// 设置
+context.putContext(InvocationContext.CONTEXT_TRACE_ID, InvocationContext.generateTraceId());
+```
 
-* Feign
+如果是 Spring Cloud Gateway，也可以在 `GlobalFilter`, `GatewayFilter` 中通过如下代码获取和添加上下文
 
-   可以在 `OrderedRequestInterceptor` 中安全使用上下文。 
-
-* RestTemplate
-
-  可以在 `PreClientHttpRequestInterceptor` 和 `PostClientHttpRequestInterceptor` 中安全使用上下文。 
-
-* SpringMVC
-  
-  可以在 @RestController 的实现代码中安全使用上下文。 需要保证使用上下文的地方和 @RestController 的入口
-  在同一个线程中。 目前不支持 WebFlux 方式获取上下文。 
-
+```java
+InvocationContext context = exchange.getAttribute(InvocationContextHolder.ATTRIBUTE_KEY);
+// 读取
+context.getContext(InvocationContext.CONTEXT_TRACE_ID);
+// 设置
+context.putContext(InvocationContext.CONTEXT_TRACE_ID, InvocationContext.generateTraceId());
+```
 
 ## 将请求 header 或者 query 设置到上下文中
 

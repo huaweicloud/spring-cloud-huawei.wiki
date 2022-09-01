@@ -21,7 +21,7 @@
   * [快速失败](fail-fast)
   * [上报治理状态到CSE仪表盘](dashboard)
   * [上报监控(metrics)信息](metrics)
-  * [请求调用追踪日志](trace-log)
+  * [访问日志](trace-log)
 * 生态集成
   * [集成和使用Zuul网关](using-zuul) 
   * [集成和使用SkyWalking](using-skywalking)
