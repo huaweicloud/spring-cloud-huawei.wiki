@@ -55,4 +55,4 @@ servicecomb:
       fallbackType: ReturnNull
       forceClosed: true
 ```
-从上述条件可以看出forceClosed是控制降级治理的开关，只要为true降级治理就会被关闭，默认值为false,也就是说即使未配置该配置降级治理默认生效。
+从上述条件可以看出forceClosed是控制降级治理的开关，只要为true降级治理就会被关闭，默认值为false。
