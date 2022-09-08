@@ -1,4 +1,4 @@
-Spring Cloud Huawei的目的是为了让开发者更加方便快捷的使用Spring Cloud开发应用程序。 Spring Cloud Huawei
+Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用Spring Cloud开发可靠的微服务应用。 Spring Cloud Huawei
 使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册中心(servicecomb-service-center）
 与配置中心(servicecomb-kie), 并且提供了大量开箱即用的服务治理能力。
 
