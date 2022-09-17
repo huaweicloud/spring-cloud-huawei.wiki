@@ -106,4 +106,6 @@ spring:
 
 * 设置的黑名单、白名单规则是同时生效的。
 
+* 服务属性、自定义服务属性规则同时存在时，优先使用服务属性进行校验。
+
 * 集成Spring Cloud Huawei以后，默认集成了黑白名单校验模块 `spring-cloud-starter-huawei-governance`，只需要通过配置开启具体的黑白名单校验规则。
