@@ -30,7 +30,7 @@ spring:
 该策略限制了服务名为black1、black2和非order开头的客户端调用服务端。
 black为黑名单对应标签设置，满足一条规则即不允许调用，white为白名单对应标签设置，满足一条规则即许调用；
 propertyName是指客户端微服务属性，可以是服务名、propertyName是指客户端微服务属性，可以是服务名、版本号；
-rule针对propertyName需要设定的值，支持前缀模糊匹配(hacker※)、后缀模糊匹配(※hacker)和精确匹配，注意所有的值为小写。
+rule针对propertyName需要设定的值，支持前缀模糊匹配(hacker*)、后缀模糊匹配(*hacker)和精确匹配，注意所有的值为小写。
 
 * 客户端设置开启黑白名单权限校验
 
@@ -104,6 +104,6 @@ spring:
 
 ## 注意事项
 
-*设置的黑名单、白名单规则是同时生效的。
+* 设置的黑名单、白名单规则是同时生效的。
 
-*集成Spring Cloud Huawei以后，默认集成了黑白名单校验模块 `spring-cloud-starter-huawei-governance`，只需要通过配置开启具体的黑白名单校验规则。
+* 集成Spring Cloud Huawei以后，默认集成了黑白名单校验模块 `spring-cloud-starter-huawei-governance`，只需要通过配置开启具体的黑白名单校验规则。
