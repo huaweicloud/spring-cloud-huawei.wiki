@@ -11,6 +11,7 @@
   * [服务治理概述](governance-introduction)
   * [服务端限流](rate-limiting-server)
   * [服务端隔离仓](bulkhead-server)
+  * [服务端黑白名单校验](whilte-black-server)
   * [负载均衡](load-balancing)
   * [客户端降级](client-degrade)
   * [客户端容错](fault-client)
