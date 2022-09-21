@@ -78,11 +78,13 @@ servicecomb:
                 prefix: Basic
            serviceName: exampleService
       services: exampleService
+      name: userLoginAction
 ```
 
 一个业务对应一个 Key， userLoginAction 为 Key 的名称。 一个业务可以定义多个标记规则，每个标记规则里面可以定义 `apiPath`, `method`, `headers`, `serviceName` 等匹配规则。 不同标记规则是或的关系，匹配规则是与的关系。
 
-`services` 是治理规则公共属性，指出这个业务定义的生效范围。在应用系统设计的规程中，业务定义对于所有微服务都是可见的，一个微服务只会启用 `services` 包含自己的规则。这个属性可选，表示这条规则默认生效。可以使用 `example:1.0.0` 格式指明服务和版本，多个服务用逗号分隔，比如：`foo:1.0.0,bar`。
+`services`: 可选。指出这个业务定义的生效范围。 在应用系统中，业务定义可能对于所有微服务都是可见的（如果业务定义只下发到该微服务，则不需要这个配置），一个微服务只会启用 `services` 包含自己的规则。这个属性可选，表示这条规则默认生效。可以使用 `example:1.0.0` 格式指明服务和版本，多个服务用逗号分隔，比如：`foo:1.0.0,bar`。
+`name`: 可选。业务定义的名称。
 
 * 算子
 
@@ -147,7 +149,6 @@ servicecomb:
       timeoutDuration: 0
       limitRefreshPeriod: 1000
       rate: 1
-      services: exampleService
 ```
 
 规则解释：限流规则借鉴了 [Resilience4j][resilience4j] 的思想，其原理为： 每隔limitRefreshPeriod的时间会加入limitForPeriod（即rate）个新许可，
@@ -163,7 +164,6 @@ servicecomb:
       limitRefreshPeriod: 1000
       rate: 1
       identifier: user-id
-      services: exampleService
 ```
 
 基于header的限流和限流含义类似，它会针对 `identifier` 指定的 header 值， 每个值创建一个限流器。
@@ -180,7 +180,6 @@ servicecomb:
          - 502
          - 503
       waitDuration: 1
-      services: helloService
 ```
 
 规则解释：重试规则借鉴了 [Resilience4j][resilience4j] 的思想，其原理为：如果响应的错误码(502, 503)计算结果满足重试条件，或者异常在重试异常清单里面，则进行重试。下一次重试等待时间为 waitDuration。 
@@ -206,7 +205,6 @@ servicecomb:
       permittedNumberOfCallsInHalfOpenState: 10
       forceClosed: false
       forceOpen: false
-      services: helloService
 ```
 
 规则解释：熔断规则借鉴了 [Resilience4j][resilience4j] 的思想，其原理为：达到指定 failureRateThreshold 错误率或者 slowCallRateThreshold 慢请求率时进行熔断，慢请求通过 slowCallDurationThreshold 定义。minimumNumberOfCalls 是达到熔断要求的最低请求数量门槛。slidingWindowType指定滑动窗口
@@ -233,7 +231,6 @@ servicecomb:
       permittedNumberOfCallsInHalfOpenState: 10
       forceClosed: false
       forceOpen: false
-      services: helloService
 ```
 
 实例级熔断和熔断的含义类似，但是他会针对每个实例创建一个熔断器。
@@ -246,7 +243,6 @@ servicecomb:
     userLoginAction: |
       maxConcurrentCalls: 1000
       maxWaitDuration: 0
-      services: helloService
 ```
 
 规则解释：隔离仓规则借鉴了 [Resilience4j][resilience4j] 的思想，其原理为：当最大并发数超过 maxConcurrentCalls，等待 maxWaitDuration
@@ -260,7 +256,6 @@ servicecomb:
     userLoginAction: |
       maxConcurrentCalls: 1000
       maxWaitDuration: 0
-      services: helloService
 ```
 
 实例级隔离仓和隔离仓的含义类似，但是他会针对每个实例创建一个隔离仓。
@@ -277,11 +272,32 @@ servicecomb:
       errorCode: 500
       fallbackType: ThrowException
       forceClosed: false
-      services: helloService
 ```
 
 规则解释：错误注入分为 `delay` 和 `abort` 两种。`delay` 表示对于 `percentage` 的请求，延迟 `delayTime`。 `abort` 表示对于 `percentage` 的请求，根据 `fallbackType` 抛出异常还是返回 null。 
 
+### 公共参数
+
+治理规则存在一些公共参数， 比如 `services`, `order`, `name`。比如：
+
+```yaml
+servicecomb:
+  faultInjection:
+    userLoginAction: |
+      type: delay
+      delayTime: 1000
+      percentage: 50
+      errorCode: 500
+      fallbackType: ThrowException
+      forceClosed: false
+      services: helloService
+      order: 1
+      name: userLoginActionFaultInjection
+```
+
+* services: 表示该治理规则生效的微服务名称列表。 在应用系统中，治理规则可能对于所有微服务都是可见的（如果治理规则只下发到该微服务，则不需要这个配置），一个微服务只会启用 `services` 包含自己的规则。这个属性可选，表示这条规则默认生效。可以使用 `example:1.0.0` 格式指明服务和版本，多个服务用逗号分隔，比如：`foo:1.0.0,bar`。
+* order: 表示该治理规则的优先级，值越小优先级越高。 当一个请求匹配多个治理规则的时候，按照优先级使用优先级高的治理规则。
+* name: 表示该治理规则的名称。
 
 [java-chassis]: https://github.com/apache/servicecomb-java-chassis
 [go-chassis]: https://github.com/go-chassis/go-chassis
