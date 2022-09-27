@@ -289,12 +289,12 @@ servicecomb:
       forceClosed: false
       services: helloService
       order: 1
-      name: userLoginActionFaultInjection
+      name: userLoginAction
 ```
 
 * services: 表示该治理规则生效的微服务名称列表。 在应用系统中，治理规则可能对于所有微服务都是可见的（如果治理规则只下发到该微服务，则不需要这个配置），一个微服务只会启用 `services` 包含自己的规则。这个属性可选，表示这条规则默认生效。可以使用 `example:1.0.0` 格式指明服务和版本，多个服务用逗号分隔，比如：`foo:1.0.0,bar`。
 * order: 表示该治理规则的优先级，值越小优先级越高。 当一个请求匹配多个治理规则的时候，按照优先级使用优先级高的治理规则。
-* name: 表示该治理规则的名称。
+* name: 表示该治理规则的名称，系统内部使用属性，其值等于规则里面的业务名称，用户不能修改。
 
 [java-chassis]: https://github.com/apache/servicecomb-java-chassis
 [go-chassis]: https://github.com/go-chassis/go-chassis
