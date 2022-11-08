@@ -6,6 +6,7 @@
   * [开发REST服务和调用REST服务](develop-rest-service)
   * [请求上下文](request-context)
   * [使用配置中心](using-configuration)
+  * [服务注册发现](using-discovery)
   * [流量特征治理](using-governance)
 * 使用服务治理
   * [服务治理概述](governance-introduction)
