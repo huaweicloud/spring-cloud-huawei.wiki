@@ -11,7 +11,7 @@ servicecomb:
         - apiPath:
             prefix: "/"
   loadbalance:
-    AllOperation: 
+    AllOperation: |
       rule: Random #该配置说明负载均衡的策略是随机，轮询策略该配置项的值为RoundRobin
 ```
 注：如果未开启负载均衡相关策略默认是轮询模式，读者可使用该[demo](https://github.com/huaweicloud/spring-cloud-huawei-samples/tree/master/canary)自行验证。
