@@ -34,9 +34,11 @@ Change the microservice version or delete the old microservice info and try agai
 来解决服务启动失败的问题：
 
 * 方案一
+
   在注册中心删除微服务信息，然后重新启动微服务。
 
 * 方案二
+
   在bootstrap.yaml中增加如下配置项忽略注册失败：
         
         ```
@@ -48,6 +50,7 @@ Change the microservice version or delete the old microservice info and try agai
         ```
 
 * 方案三        
+
   在使用ServiceStage部署微服务的情况下，可以考虑将ServiceStage的组件版本号作为微服务的版本号。ServiceStage版本号在每次重新部署的时候，都需要更新，使用该版本号避免了开发阶段需要修改版本号的麻烦。使用ServiceStage部署，建议bootstrap.yml采用如下配置文件模板：
 
    ```
