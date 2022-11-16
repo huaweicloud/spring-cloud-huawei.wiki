@@ -61,13 +61,35 @@ spring:
           x-group: red
 ```
 
-## Header 如何传递
+## 路由上下文如何获取和传递
+
+路由上下文指路由管理规则里面的请求header信息，它由当前RestTemplate或者Feign的请求头信息和请求上下文构成。
+
+### 1.10.7 之后（含）的版本
+
+默认情况从两个地方获取 header 信息进行匹配。
+
+* 客户端请求的所有header。比如RestTemplate、Feign传递的header信息。
+* 请求上下文。
+
+如果需要将外部请求的 header 参数或者 query 参数也作为微服务内部灰度发布匹配使用的 header， 可以在接受用户请求的第一个微服务（比如微服务网关）将需要的信息设置到请求上下文中。 详细参考[请求上下文](request-context)的介绍。
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      context:
+        headerContextMapper:
+          canary: canary
+```
+
+### 1.10.7 之前（不含）的版本
 
 当外部请求进入系统的时候，请求的所有header会复制到`路由上下文`中，路由上下文会在调用链中以请求上下文的方式传递。当服务发起客户端请求的时候，
 客户端请求中的header会添加到`路由上下文`中，同时请求上下文也会添加到`路由上下文`中。 因此，在匹配header的时候，会有三个地方获取header：
 
-* 进入系统的请求的header。 比如用户通过浏览器请求Spring Cloud Gateway，Spring Cloud Gateway读取到的所有header。如果没有
-  Spring Cloud Gateway， 请求直接调用Consumer，那么就是Consumer读取到的所有header。 
 * 客户端请求的所有header。比如RestTemplate、Feign传递的header信息。
-* 请求上下文。详细参考[请求上下文](request-context)的介绍。 
+* 请求上下文。详细参考[请求上下文](request-context)的介绍。
+* 进入系统的请求的header。 比如用户通过浏览器请求Spring Cloud Gateway，Spring Cloud Gateway读取到的所有header。如果没有
+  Spring Cloud Gateway， 请求直接调用Consumer，那么就是Consumer读取到的所有header。
 
