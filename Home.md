@@ -1,9 +1,10 @@
-Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用Spring Cloud开发可靠的微服务应用。 Spring Cloud Huawei
-使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册中心(servicecomb-service-center）
-与配置中心(servicecomb-kie), 并且提供了大量开箱即用的服务治理能力。
+Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用Spring Cloud开发可靠的微服务应用。 
 
-本开发指南适用于Spring Cloud Huawei 1.10.5（比如1.10.5-2020.0.x, 1.10.5-2021.0.x等）及其以上版本，为了减少
-使用错误，建议及时升级到最新版本。
+使用Spring Cloud Huawei，开发者可以不用熟悉和了解Spring Cloud，只需要熟悉Spring和Spring Boot，就能够按照微服务架构模式开发应用。相对于Spring Cloud，Spring Cloud Huawei能够更好的支持快速微服务开发，提供开箱即用的微服务治理能力。详细参考[快速开始](quick-start)。
+
+Spring Cloud Huawei使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册中心(servicecomb-service-center）与配置中心(servicecomb-kie), 并且提供了大量开箱即用的服务治理能力。
+
+本开发指南适用于Spring Cloud Huawei 1.10.5（比如1.10.5-2020.0.x, 1.10.5-2021.0.x等）及其以上版本，为了减少使用错误，建议及时升级到最新版本。
 
 * Apache ServiceComb 部署
 
@@ -30,12 +31,6 @@ Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用S
 * 典型云原生架构
 
 ![](architecture.png)
-
-
-Spring Cloud Huawei的适用场景包括：开发者熟悉Spring和Spring Boot开发，但是不熟悉微服务框架和微服务架构。
-使用Spring Cloud Huawei，开发者可以不用熟悉和了解Spring Cloud，只需要熟悉Spring和Spring Boot，就能够
-按照微服务架构模式开发应用。相对于Spring Cloud，Spring Cloud Huawei能够更好的支持快速微服务开发，提供
-开箱即用的微服务治理能力。详细参考[快速开始](quick-start)。
 
 [CSE]: https://support.huaweicloud.com/cse/index.html
 [SERVICECOMB]: https://servicecomb.apache.org/cn/developers/
