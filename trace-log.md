@@ -35,31 +35,31 @@ spring:
 * Spring Cloud Gateway
 
 ```text
-[ctor-http-nio-5] access_logger                            : 6310a42625a8378c|WebFlux receive request|127.0.0.1||0|0|/order/checkToken
-[undedElastic-28] access_logger                            : 6310a42625a8378c|Gateway start request|127.0.0.1|order:192.168.125.104|0|0|/checkToken
-[ctor-http-nio-3] access_logger                            : 6310a42625a8378c|Gateway finish request|127.0.0.1|order:192.168.125.104|200|155|/checkToken
-[ctor-http-nio-5] access_logger                            : 6310a42625a8378c|WebFlux finish request|127.0.0.1||200|157|/order/checkToken
+access_logger                            : 637b47ae32990b90|Gateway|127.0.0.1|order:10.47.8.28|200|151|/checkToken
+access_logger                            : 637b47ae32990b90|WebFlux|127.0.0.1||200|155|/order/checkToken
 ```
 
 * WebFlux
 
 ```text
-[ctor-http-nio-1] access_logger                            : 6310a42a625f7ab5|WebFlux receive request|127.0.0.1||0|0|/sayHello
-[ctor-http-nio-1] access_logger                            : 6310a42a625f7ab5|WebFlux finish request|127.0.0.1||200|17|/sayHello
+access_logger                            : 637b47b2cabbeba9|WebFlux|127.0.0.1||200|3|/sayHello
 ```
 
 * WebMVC
 
 ```text
-[nio-9098-exec-2] access_logger                            : 6310a9379d330fd0|WebMVC receive request|127.0.0.1||0|0|/invocationContextFeign
-[nio-9098-exec-2] access_logger                            : 6310a9379d330fd0|Feign start request||price|0|0|/invocationContext
-[nio-9098-exec-2] access_logger                            : 6310a9379d330fd0|Feign finish request||price|200|2|/invocationContext
-[nio-9098-exec-2] access_logger                            : 6310a9379d330fd0|WebMVC finish request|127.0.0.1||200|3|/invocationContextFeign
+access_logger                            : 637b47b214563b7a|Feign||price|200|12|/testPostModel
+access_logger                            : 637b47b214563b7a|WebMVC|127.0.0.1||200|16|/testPostModelFeign
 
-[nio-9098-exec-8] access_logger                            : 6310a937b2d30a32|WebMVC receive request|127.0.0.1||0|0|/invocationContext
-[nio-9098-exec-8] access_logger                            : 6310a937b2d30a32|RestTemplate start request||192.168.125.104:9090|0|0|/invocationContext
-[nio-9098-exec-8] access_logger                            : 6310a937b2d30a32|RestTemplate finish request||192.168.125.104:9090|200|1|/invocationContext
-[nio-9098-exec-8] access_logger                            : 6310a937b2d30a32|WebMVC finish request|127.0.0.1||200|2|/invocationContext
+access_logger                            : 637b47b227bfd144|RestTemplate||10.47.8.28:9090|200|2|/invocationContext
+access_logger                            : 637b47b227bfd144|WebMVC|127.0.0.1||200|3|/invocationContext
+```
+
+Access log在一个阶段处理完成记录。比如下面的日志表示WebMVC收到请求，处理完成的时间为16ms，中间发送请求到price服务，耗时12ms。 
+
+```text
+access_logger                            : 637b47b214563b7a|Feign||price|200|12|/testPostModel
+access_logger                            : 637b47b214563b7a|WebMVC|127.0.0.1||200|16|/testPostModelFeign
 ```
 
 ## 业务自定义日志
@@ -89,7 +89,7 @@ public class AccessLogRequestInterceptor implements RequestInterceptor {
     }
 
     InvocationContext context = InvocationContextHolder.getOrCreateInvocationContext();
-    accessLogLogger.log(context, "Feign start request",
+    accessLogLogger.log(context, "Feign",
         requestTemplate.request().url(),
         null,
         requestTemplate.feignTarget().name(),
