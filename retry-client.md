@@ -57,5 +57,4 @@ Spring Cloud Gateway可以使用上述重试策略和配置。
 
 ## 注意事项
 
-集成Spring Cloud Huawei以后，默认集成了客户端容错模块 `spring-cloud-starter-huawei-governance`，
-只需要通过配置开启具体的客户端容错策略。
+集成Spring Cloud Huawei以后，默认集成了客户端重试模块 `spring-cloud-starter-huawei-governance`，只需要通过配置开启具体的客户端重试策略。
