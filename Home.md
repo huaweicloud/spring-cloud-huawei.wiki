@@ -4,7 +4,7 @@ Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用S
 
 Spring Cloud Huawei使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册中心(servicecomb-service-center）与配置中心(servicecomb-kie), 并且提供了大量开箱即用的服务治理能力。
 
-本开发指南适用于Spring Cloud Huawei 1.10.5（比如1.10.5-2020.0.x, 1.10.5-2021.0.x等）及其以上版本，为了减少使用错误，建议及时升级到最新版本。
+本开发指南适用于Spring Cloud Huawei 1.10.7（比如1.10.7-2020.0.x, 1.10.7-2021.0.x等）及其以上版本，为了减少使用错误，建议及时升级到最新版本。
 
 * Apache ServiceComb 部署
 

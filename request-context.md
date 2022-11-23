@@ -44,6 +44,16 @@ context.getContext(InvocationContext.CONTEXT_TRACE_ID);
 context.putContext(InvocationContext.CONTEXT_TRACE_ID, InvocationContext.generateTraceId());
 ```
 
+在 `RestController` 中可以通过注入 `ServerWebExchange` 获取请求上下文：
+
+```java
+  @RequestMapping("/testWebFluxInvocationContext")
+  public Mono<String> testWebFluxInvocationContext(ServerWebExchange exchange, @RequestParam("name") String name){
+    InvocationContext context=exchange.getAttribute(InvocationContextHolder.ATTRIBUTE_KEY);
+    ...
+  }
+```
+
 使用 `WebClient` 访问下游服务的时候，需要从 `ServerWebExchange` 获取上下文并传递，然后就可以在 `ExchangeFilterFunction` 获取上下文。
 
 ```java
@@ -83,5 +93,31 @@ spring:
           trace-id: x-trace-id
         queryContextMapper:
           query-context: x-query-context
-          trace-id: x-trace-id
 ```
+
+上述方式将 query 参数 `query-context` 和 header 参数 `header-context` 设置到上下文中，上下文的 key 分别为 `x-query-context` 和 `x-header-context`。 
+
+对于比较复杂的场景，还可以使用 `contextMapper` 流量治理能力来设置上下文。示例如下：
+
+```yaml
+servicecomb:
+  matchGroup:
+    testWebMvcInvocationContext: |
+      matches:
+        - apiPath:
+            exact: "/testWebMvcInvocationContext"
+  contextMapper:
+    testWebMvcInvocationContext: |
+      target:
+        x-c: foo
+        x-header-context: $H{header-context}
+        x-u: $U
+        x-m: $M
+```
+
+`contextMapper` 流量治理的含义是如果流量特征匹配，那么将 `target` 定义的键值对设置到请求上下文中。`contextMapper` 流量治理包含几个特殊标签：
+
+* `$U` : 将 uri 设置到请求上下文中。 上述例子会设置 `x-u` = `/testWebMvcInvocationContext`。 
+* `$M` : 将 method 设置到请求上下文中。 上述例子会设置 `x-m` = `GET`。 
+* `$H{header-name}` : 将 header-name 对应的 HTTP header设置到请求上下文中。 上述例子会设置 `x-header-context` = `header-context请求头的值`。 
+* 其他 : 将 key -value 键值对设置到请求上下文中。 上述例子会设置 `x-c` = `foo`。 
