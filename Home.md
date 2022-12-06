@@ -4,9 +4,17 @@ Spring Cloud Huawei的目的是为了让开发者更加方便、高效的使用S
 
 Spring Cloud Huawei使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册中心(servicecomb-service-center）与配置中心(servicecomb-kie), 并且提供了大量开箱即用的服务治理能力。
 
+|类别|ServiceComb| CSE                      | 说明                                                |
+|---|---|--------------------------|---------------------------------------------------|
+|注册中心|servicecomb-service-center| servicecomb-service-center | CSE基于开源版本做了质量加固和管理界面优化。                           |
+|配置中心|servicecomb-kie| servicecomb-kie          | CSE基于开源版本做了质量加固和管理界面优化。CSE的老版本还支持自研的配置中心config-center。 |
+|服务治理|NA| CSE服务治理                  | CSE基于动态配置能力，提供了服务治理管理能力。                          |
+|仪表盘|NA|CSE仪表盘|                                                   |
+|分布式事务|servicecomb-pack|NA||
+
 本开发指南适用于Spring Cloud Huawei 1.10.7（比如1.10.7-2020.0.x, 1.10.7-2021.0.x等）及其以上版本，为了减少使用错误，建议及时升级到最新版本。
 
-* Apache ServiceComb 部署
+* Apache ServiceComb 部署（开源）
 
 ```text
     Spring Cloud Gateway + Spring Cloud Huawei （应用网关）
@@ -16,7 +24,7 @@ Spring Cloud Huawei使用[Apache ServiceComb][SERVICECOMB]和[CSE][CSE]的注册
     servicecomb-service-kie                     (配置中心)
 ```
 
-* CSE 部署
+* CSE 部署（商业）
 
 ```text
     Spring Cloud Gateway + Spring Cloud Huawei （应用网关）

@@ -51,6 +51,10 @@ spring:
           customLabelValue: ${INSTANCE_TAG:default}
         # 自定义配置，使用文本的key/value配置项作为yaml格式配置
         fileSource: governance.yaml,application.yaml
+      dashboard:
+        # 仪表盘配置，本地开发默认不开启
+        enabled: false
+        address: ${PAAS_CSE_DS_ENDPOINT:http://127.0.0.1:30109}
 ```
 
 ## bootstrap.yml 常用配置参考

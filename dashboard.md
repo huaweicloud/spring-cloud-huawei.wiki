@@ -94,7 +94,7 @@ spring:
     servicecomb:
       dashboard:
         enabled: true
-        address: https://cse.cn-south-1.myhuaweicloud.com
+        address: ${PAAS_CSE_DS_ENDPOINT:http://127.0.0.1:30109}
 ```
 
 如果需要上报数据，需要开启上报开关并配置上报地址。
