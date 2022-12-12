@@ -28,6 +28,7 @@ servicecomb:
 	  retryOnResponseStatus:
 	  - 502
 	  - 503
+	  - 500
 ```
 
 上述策略在consumer请求失败的情况下，会重试3次（不包括本次请求，即最多调用4次），重试的过程中，
@@ -48,6 +49,7 @@ servicecomb:
 	  retryOnResponseStatus:
 	  - 502
 	  - 503
+	  - 500
 ```
 
 上述策略在consumer请求失败的情况下，会重试3次（不包括本次请求，即最多调用4次），第一次重试会使用请求发起
