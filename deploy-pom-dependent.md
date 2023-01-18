@@ -36,16 +36,18 @@ dependencyManagement来管理依赖项，具体如下：
 </dependencyManagement>
 ```
 
-推荐版本：
+版本依赖：
 
 ```
 <properties>
   <spring.version>5.3.18</spring.version>
-  <spring-boot.version>2.6.7</spring-boot.version>
-  <spring-cloud.version>2021.0.3</spring-cloud.version>
-  <spring-cloud-huawei.version>1.11.0-2021.0.x-SNAPSHOT</spring-cloud-huawei.version>
+  <spring-boot.version>2.6.13</spring-boot.version>
+  <spring-cloud.version>2021.0.5</spring-cloud.version>
+  <spring-cloud-huawei.version>1.10.7-2021.0.x</spring-cloud-huawei.version>
 </properties>
 ```
+
+展示的版本依赖仅为示例，对于新项目推荐使用最新版本，具体详情见[Supported Version](https://github.com/huaweicloud/spring-cloud-huawei)
 
 # 客户端、服务端pom.xml管理
 
