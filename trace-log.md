@@ -14,9 +14,7 @@ Browser  ->  Spring Cloud Gateway -> Consumer -> Provider
 
 ## 日志格式和含义
 
-|Trace ID|事件名称|来源|目标|HTTP状态|耗时|URL
-
-来源和目标可能为空。
+|Trace ID|HTTP状态|耗时|URL|
 
 ## 开启或者关闭请求日志
 
@@ -32,35 +30,29 @@ spring:
 
 开启后，会输出类似如下的日志：
 
-* Spring Cloud Gateway
-
 ```text
-access_logger                            : 637b47ae32990b90|Gateway|127.0.0.1|order:10.47.8.28|200|151|/checkToken
-access_logger                            : 637b47ae32990b90|WebFlux|127.0.0.1||200|155|/order/checkToken
+access_logger: |63c63d3af6604f5c|200|1|POST /benchmark/template/delay/z0|
 ```
 
-* WebFlux
+Access log在一个阶段处理完成记录。比如上面的日志表示收到请求到处理完成的时间为1ms。 
 
-```text
-access_logger                            : 637b47b2cabbeba9|WebFlux|127.0.0.1||200|3|/sayHello
+## 日志里面包含上下文信息
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      context:
+        traceContexts: x-microservice-name,x-instance-id
 ```
 
-* WebMVC
+可以在访问日志里面包含请求上下文信息，上述配置会将请求方的微服务名称和实例ID记录在日志中。
 
 ```text
-access_logger                            : 637b47b214563b7a|Feign||price|200|12|/testPostModel
-access_logger                            : 637b47b214563b7a|WebMVC|127.0.0.1||200|16|/testPostModelFeign
-
-access_logger                            : 637b47b227bfd144|RestTemplate||10.47.8.28:9090|200|2|/invocationContext
-access_logger                            : 637b47b227bfd144|WebMVC|127.0.0.1||200|3|/invocationContext
+access_logger: |order|6a2f4e7cff6c4834a3410c2ae2d35d13|63bbe527d181f076|200|1|/hello|
 ```
 
-Access log在一个阶段处理完成记录。比如下面的日志表示WebMVC收到请求，处理完成的时间为16ms，中间发送请求到price服务，耗时12ms。 
-
-```text
-access_logger                            : 637b47b214563b7a|Feign||price|200|12|/testPostModel
-access_logger                            : 637b47b214563b7a|WebMVC|127.0.0.1||200|16|/testPostModelFeign
-```
+日志的前两项信息为请求方的微服务名称和实例ID。
 
 ## 业务自定义日志
 
@@ -68,15 +60,13 @@ access_logger                            : 637b47b214563b7a|WebMVC|127.0.0.1||20
 
 * WebMVC
 
-参考 `AccessLogRequestInterceptor` 代码。 
-
 ```java
-public class AccessLogRequestInterceptor implements RequestInterceptor {
+public class WebMvcAccessLogExample {
   private final ContextProperties contextProperties;
 
   private final AccessLogLogger accessLogLogger;
 
-  public AccessLogRequestInterceptor(ContextProperties contextProperties,
+  public WebMvcAccessLogExample(ContextProperties contextProperties,
       AccessLogLogger accessLogLogger) {
     this.contextProperties = contextProperties;
     this.accessLogLogger = accessLogLogger;
@@ -89,10 +79,8 @@ public class AccessLogRequestInterceptor implements RequestInterceptor {
     }
 
     InvocationContext context = InvocationContextHolder.getOrCreateInvocationContext();
-    accessLogLogger.log(context, "Feign",
+    accessLogLogger.log(context, 
         requestTemplate.request().url(),
-        null,
-        requestTemplate.feignTarget().name(),
         0, 0);
   }
 
@@ -121,15 +109,15 @@ public class AccessLogRequestInterceptor implements RequestInterceptor {
   }
 ```
 
-然后可以参考 `AccessLogExchangeFilterFunction` 代码获取上下文和记录访问日志。
+然后获取上下文和记录访问日志。
 
 ```java
-public class AccessLogExchangeFilterFunction implements ExchangeFilterFunction, Ordered {
+public class WebFluxAccessLogExample implements ExchangeFilterFunction, Ordered {
   private final ContextProperties contextProperties;
 
   private final AccessLogLogger accessLogLogger;
 
-  public AccessLogExchangeFilterFunction(
+  public WebFluxAccessLogExample(
       ContextProperties contextProperties, AccessLogLogger accessLogLogger) {
     this.contextProperties = contextProperties;
     this.accessLogLogger = accessLogLogger;
@@ -152,19 +140,21 @@ public class AccessLogExchangeFilterFunction implements ExchangeFilterFunction, 
     String url = request.url().getPath();
     String target = request.url().getHost() + ":" + request.url().getPort();
     accessLogLogger.log(context,
-        "WebClient start request", url,
-        null, target, 0, 0);
+        url,
+        0, 0);
 
     long begin = System.currentTimeMillis();
     return next.exchange(request).doOnSuccess(response -> {
-      accessLogLogger.log(context, "WebClient finish request", url,
-          null, target, response.rawStatusCode(),
+      accessLogLogger.log(context, url,
+          response.rawStatusCode(),
           System.currentTimeMillis() - begin);
     }).doOnError(error -> {
-      accessLogLogger.log(context, "WebClient finish request", url,
-          null, target, -1,
+      accessLogLogger.log(context, url,
+          -1,
           System.currentTimeMillis() - begin);
     });
   }
 }
 ```
+
+>>> 注意： 记录访问日志会降低性能，特别是在网关等对性能要求很高的异步场景。性能优先场景，不建议业务自定义日志，Spring Cloud Huawei的访问日志进行了额外优化。 

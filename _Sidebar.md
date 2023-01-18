@@ -22,7 +22,7 @@
   * [无损升级](hitless-upgrade)
   * [快速失败](fail-fast)
   * [上报治理状态到CSE仪表盘](dashboard)
-  * [上报监控(metrics)信息](metrics)
+  * [应用监控(metrics)](metrics)
   * [访问日志](trace-log)
 * 生态集成
   * [集成和使用Zuul网关](using-zuul) 
