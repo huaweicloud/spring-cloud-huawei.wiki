@@ -40,7 +40,7 @@ Spring Cloud Huawei优雅停止分为如下步骤：
 
 对于需要检测就绪状态的场景，可以引入 `spring-cloud-starter-huawei-actuator` 模块。该模块
 扩展了actuator的liveness和readiness, 默认在服务注册成功后才返回true。配置详情可以参考
-[滚动升级](https://support.huaweicloud.com/bestpractice-cse/cse_bestpractice_220418002.html).
+[滚动升级](https://support.huaweicloud.com/bestpractice-cse/cse_05_0012.html).
 
 ## 关于无损升级的讨论
 
