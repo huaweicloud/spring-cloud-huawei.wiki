@@ -71,11 +71,11 @@ servicecomb:
         - name: secondeMatch
           apiPath:
             exact: "/login/v2"
-            method:
-              - POST
-            headers:
-              Authentication: 
-                prefix: Basic
+          method:
+            - POST
+          headers:
+            Authentication: 
+              prefix: Basic
            serviceName: exampleService
       services: exampleService
       name: userLoginAction
