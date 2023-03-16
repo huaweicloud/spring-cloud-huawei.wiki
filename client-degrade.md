@@ -24,7 +24,7 @@ servicecomb:
      matches:
       - serviceName: "MyMicroservice"
         apiPath:
-         exact: "/"
+         prefix: "/"
   faultInjection:
     demo-test-fallback: |
       type: abort
