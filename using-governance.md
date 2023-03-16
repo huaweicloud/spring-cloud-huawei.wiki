@@ -30,7 +30,7 @@ servicecomb:
             exact: "/login"
           method:
             - POST
-        - headers
+        - headers:
           Authentication: 
             prefix: Basic
 ```
