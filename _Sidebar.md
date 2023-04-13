@@ -1,11 +1,10 @@
 * [Spring Cloud Huawei开发框架概述](Home)
 * [快速开始](quick-start)
 * 使用Spring Cloud Huawei功能
-  * [配置POM依赖](deploy-pom-dependent)
-  * [bootstrap.yml配置](bootstrap-deploy)
+  * [微服务依赖和boostrap配置](dependency-and-bootstrap)
   * [开发REST服务和调用REST服务](develop-rest-service)
   * [请求上下文](request-context)
-  * [使用配置中心](using-configuration)
+  * [服务动态配置](using-configuration)
   * [服务注册发现](using-discovery)
   * [流量特征治理](using-governance)
 * 使用服务治理
@@ -34,6 +33,10 @@
   * [迁移概述和迁移工具](https://github.com/huaweicse/migrator/wiki)
   * [Nacos迁移到Spring Cloud Huawei](migrate-nacos-2-springcloud)
   * [HSF-Dubbo-RPC改造为Spring-Cloud序列化问题](migrate-hsf-2-springcloud-serialization)
+* 配置参考
+  * [Bootstrap 配置: ServiceComb](bootstrap-servicecomb)
+  * [Bootstrap 配置: Nacos](bootstrap-nacos)
+
 * 常见问题
   * [升级常见问题](problems-upgrade)
   * [注册契约失败](faq-swagger-register)

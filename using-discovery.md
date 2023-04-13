@@ -4,39 +4,25 @@
 
 ## 服务注册
 
-Spring Cloud Huawei 实现了 `servicecomb-service-center` 的服务注册。 服务注册需要提供基础的服务信息与注册中心的地址信息。
+服务注册一般需要使用注册中心。 可以参考：
 
-```yaml
-spring:
-  application:
-    # 微服务名称。 微服务名称定义好以后，后续不能变更。
-    name: mesh-gateway
-  cloud:
-    servicecomb:
-      # 微服务的基本信息
-      service:
-        # 微服务名称，和spring.application.name保持一致。
-        name: ${spring.application.name}
-        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
-        # 部署的时候，不用手工修改版本号，防止契约注册失败。
-        version: ${CAS_INSTANCE_VERSION:0.0.1}
-        # 应用名称。默认情况下只有应用名称相同的微服务之间才可以相互发现。
-        application: ${CAS_APPLICATION_NAME:mesh-application}
-        # 环境名称。只有环境名称相同的微服务之间才可以相互发现。
-        # 可以取值 development, testing, acceptance, production
-        environment: production
+[微服务依赖和boostrap配置](dependency-and-bootstrap)
 
-      discovery:
-        enabled: true
-        order: 100
-        address: http://127.0.0.1:30100
-```
+集成和使用 ServiceComb 或者 Nacos 服务注册
 
 ## 服务发现
 
 Spring Cloud的服务发现支持多个实现，Spring Cloud Huawei默认包含 `simple`, `servicecomb` 和 `mesh` 3个实现。 当存在多个注册发现的时候，会根据 `order` 进行排序， 优先使用 `order` 小的注册发现，如果没找到就找下一个。 默认情况下只有`servicecomb`工作，使用 `servicecomb`发现只需要启用注册即可。 每个注册发现都提供了 `enabled` 属性关闭和开启功能，`order`来定义他们的优先级。 
 
 下面列举一些其他常见的使用注册发现的场景。 
+
+### 使用 ServiceComb 或者 Nacos 服务发现
+
+使用注册中心是最常见的服务发现方式。 可以参考： 
+
+  [微服务依赖和boostrap配置](dependency-and-bootstrap)
+
+集成和使用 ServiceComb 或者 Nacos 服务发现
 
 ### 调用第三方服务
 

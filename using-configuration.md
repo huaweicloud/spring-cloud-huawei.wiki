@@ -1,8 +1,41 @@
-微服务引擎支持的配置中心有：config-center、kie。一个微服务应用，只能连接一种配置中心。
+# 服务动态配置
 
-# 微服务引擎1.0
+Spring Cloud Huawei完全兼容Spring Cloud的配置层次，并且提供了扩展以支持组件配置文件和动态配置。 典型的配置层次包括：
+
+* bootstrap阶段
+
+  * Java System Property: -D 参数
+  * 环境变量
+  * bootstrap.yml/boostrap.yaml文件
+  * component.yml/component.yaml文件
+
+* 应用阶段
+  
+  * 动态配置（ServiceComb或者Nacos)
+  * Java System Property: -D 参数
+  * 环境变量
+  * application.yml/application.yaml文件
+  * bootstrap.yml/boostrap.yaml文件
+  * component.yml/component.yaml文件
+
+## component.yml/component.yaml文件
+
+该配置是 Spring Cloud Huawei提供的配置扩展，用于在组件（jar包）中包含缺省配置，该配置文件的优先级为最低。 当存多个组件存在相同的配置项的时候，可以通过 `x-component-order` 指定文件配置项的优先级。该配置机制对于功能模块预置缺省配置提供了很大的方便。 
+
+```yaml
+x-component-order: 100
+
+spring:
+  cloud:
+    servicecomb:
+      context:
+        enableAsyncTrace: true
+```
+
+## 动态配置：CSE(ServiceComb)
 
 微服务引擎1.0使用config-center作为配置中心。微服务默认会读取配置中心全局配置、服务配置。全局配置指环境和微服务相同的配置；服务配置指环境、应用、微服务名称和微服务相同的配置。微服务引擎1.0只支持key-value的配置项。如果用户需要使用yaml格式的配置文件，可以使用具体SDK提供的fileSource功能。通过在配置文件中指定fileSource的key列表，SDK会将这些key对应的value全部当成yaml解析。以Spring Cloud为例，在bootstrap.yml中增加配置项：
+
 ```
 spring:
   cloud:
@@ -10,7 +43,9 @@ spring:
       config:
         fileSource: file1.yaml,file2.yaml
 ```
+
 并且在配置中心创建配置：
+
 ```
 file1.yaml: |
   cse.example.key1: value1
@@ -19,11 +54,8 @@ file2.yaml: |
   cse.example.key3: value3
   cse.example.key4: value4
 ```
+
 应用程序中会发现4个配置项：cse.example.key1=value1，cse.example.key2=value2，cse.example.key3=value3和cse.example.key4=value4。
-
-
-
-# 微服务引擎2.0
 
 微服务引擎2.0使用kie作为配置中心。微服务默认会读取配置中心应用配置、服务配置、自定义配置。应用配置指环境、应用和微服务相同的配置；服务配置指环境、应用、微服务名称和微服务相同的配置。微服务可以在配置文件中指定一个特定的label及label值，自定义配置指label及label值与微服务相同的配置。简单的场景，可以使用应用级配置和服务级配置。应用级配置被该应用下的所有微服务共享，是公共配置；服务级配置只对具体微服务生效，是独享配置。复杂的场景，可以通过使用customLabel和customLabelValue来定义配置。例如某些配置，是对所有应用共享的，那么就可以使用这个机制。在配置文件增加如下配置（以Spring Cloud为例）：
 
@@ -72,7 +104,7 @@ value: |
 
 应用程序会发现2个配置项: cse.key1 = value1和cse.key2 = value2。
 
-# 配置组合最佳实践：
+### 配置组合最佳实践：
 
 * 当前微服务仅需单个文件配置，推荐使用服务级，在cse对应微服务配置服务级配置项即可，这样保证配置不被污染，配置示例如下：
 
@@ -135,16 +167,55 @@ spring:
 配置参数示例如下：
   yaml格式下：自定义配置B，标签key=public，value=default，配置内容:redisAddress: 127.0.0.1;自定义配置A，标签key=public，value=default，配置内容:zkAddress: 127.0.0.2，微服务从配置中心可以获取到：[{redisAddress:127.0.0.1},{zkAddress:127.0.0.2}]
 
-# @Value结合@RefreshScope动态获取配置参数
+## 动态配置：CSE(Nacos)
 
-鉴于各项目对参数的统一管理及更新，对于项目接口需要实时获取配置参数，spring-cloud-huawei提供@Value注解方式去获取指定参数值，但是注意，如果需要获取的参数会实时更新，需要增加@RefreshScope动态刷新当前类中注解获取的配置数据，具体代码如下：
+* [Nacos Config](https://github.com/alibaba/spring-cloud-alibaba/wiki/Nacos-config-en)
 
+## 在程序中读取配置
+
+Spring Cloud提供了多种方式读取配置。最常见的包含如下几种情况：
+
+* 使用 Environment
+
+可以在 bean 中注入 Environment 变量， 使用 `getProperty` 方法读取配置。 
+
+* 使用 ConfigurationProperties
+
+```java
+@Bean
+@ConfigurationProperties("spring.cloud.servicecomb.loadbalancer")
+public LoadBalancerProperties loadBalancerProperties() {
+  return new LoadBalancerProperties();
+}
+
+public class LoadBalancerProperties {
+  public static final String LOADBALANCER_ENABLED = "spring.cloud.servicecomb.loadbalancer.enabled";
+
+  public static final String RULE_ROUND_ROBIN = "RoundRobin";
+
+  public static final String RULE_RANDOM = "Random";
+
+  private String rule = RULE_ROUND_ROBIN;
+
+  public String getRule() {
+    return rule;
+  }
+
+  public void setRule(String rule) {
+    this.rule = rule;
+  }
+}
 ```
-@RestController
-@RefreshScope
-public class ConsumerController {
 
-  @Value("${userName}")
-  private String userName;
+* 动态感知配置变化
+
+通过 Environment 读取配置，在配置项的值变化的时候（通过配置中心修改配置值），会获取到最新的值。 通过 ConfigurationProperties 读取配置，默认不会获取到最新值。如果需要获取最新值，需要增加 @RefreshScope 声明。 
+
+```java
+@Bean
+@RefreshScope
+@ConfigurationProperties("spring.cloud.servicecomb.loadbalancer")
+public LoadBalancerProperties loadBalancerProperties() {
+  return new LoadBalancerProperties();
 }
 ```
