@@ -26,7 +26,6 @@
 * 生态集成
   * [集成和使用Zuul网关](using-zuul) 
   * [集成和使用SkyWalking](using-skywalking)
-  * [集成和使用seata](using-seata)
   * [集成和使用xxl-job](using-xxl-job)
   * [集成和使用elasticJob](using-elasticjob)
 * 迁移改造问题

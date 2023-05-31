@@ -20,7 +20,7 @@ Spring Cloud Huawei完全兼容Spring Cloud的配置层次，并且提供了扩�
 
 ## component.yml/component.yaml文件
 
-该配置是 Spring Cloud Huawei提供的配置扩展，用于在组件（jar包）中包含缺省配置，该配置文件的优先级为最低。 当存多个组件存在相同的配置项的时候，可以通过 `x-component-order` 指定文件配置项的优先级。该配置机制对于功能模块预置缺省配置提供了很大的方便。 
+该配置是 Spring Cloud Huawei提供的配置扩展，用于在组件（jar包）中包含缺省配置，该配置文件的优先级为最低。 当多个组件存在相同的配置项的时候，可以通过 `x-component-order` 指定文件配置项的优先级。该配置机制对于功能模块预置缺省配置提供了很大的方便。 
 
 ```yaml
 x-component-order: 100
