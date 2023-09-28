@@ -37,13 +37,13 @@ spring:
       webmvc:
         publicKey:
           acls:
-		  app: canary                         # 应用名称
+            app: canary                         # 应用名称
             mode: permissive                  # 模式，permissive：宽容模式；enforcing：强制模式
             provider: account                 # 服务端名称
             action:
-			  allow:                          # 白名单策略
+              allow:                          # 白名单策略
                 - id: 1                       # 策略编号
-				  method: GET                 # 方法名称
+                  method: GET                 # 方法名称
                   consumer: allowService      # 客户端名称
                   uri: /checkTokenSecurity    # 调用接口uri
               deny:                           # 黑名单策略
