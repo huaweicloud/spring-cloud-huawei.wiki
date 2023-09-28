@@ -12,6 +12,7 @@
   * [服务端限流](rate-limiting-server)
   * [服务端隔离仓](bulkhead-server)
   * [服务端黑白名单校验](whilte-black-server)
+  * [服务端API安全策略鉴权](api-security-policy-authentication)
   * [负载均衡](load-balancing)
   * [客户端降级](client-degrade)
   * [客户端重试](retry-client)
@@ -23,7 +24,6 @@
   * [上报治理状态到CSE仪表盘](dashboard)
   * [应用监控(metrics)](metrics)
   * [访问日志](trace-log)
-  * [标签亲和性路由](affinity-tag-router)
 * 生态集成
   * [集成和使用Zuul网关](using-zuul) 
   * [集成和使用SkyWalking](using-skywalking)
