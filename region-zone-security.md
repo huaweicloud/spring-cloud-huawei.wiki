@@ -34,9 +34,9 @@ spring:
     servicecomb:
       discovery:
         datacenter:
-		  name: test
-		  region: region1
-		  zone: az1
+          name: test
+          region: region1
+          zone: az1
 ```
 
 * 使用Nacos引擎作为注册中心时配置：
@@ -47,8 +47,8 @@ spring:
     servicecomb:
       discovery:
         metadata:
-		  region: region1
-		  zone: az1
+          region: region1
+          zone: az1
 ```
 
 ## 调用逻辑
@@ -63,9 +63,9 @@ spring:
     servicecomb:
       discovery:
         datacenter:
-		  name: test1
-		  region: region1
-		  zone: az1
+          name: test1
+          region: region1
+          zone: az1
 ```
 
 provider-instance1设置属性：
@@ -76,9 +76,9 @@ spring:
     servicecomb:
       discovery:
         datacenter:
-		  name: test1
-		  region: region1
-		  zone: az1
+          name: test1
+          region: region1
+          zone: az1
 ```
 
 provider-instance2设置属性：
@@ -89,9 +89,9 @@ spring:
     servicecomb:
       discovery:
         datacenter:
-		  name: test2
-		  region: region2
-		  zone: az2
+          name: test2
+          region: region2
+          zone: az2
 ```
 
 上述配置consumer只能调用到provider-instance1。
@@ -104,9 +104,9 @@ spring:
     servicecomb:
       discovery:
         datacenter:
-		  name: test3
-		  region: region3
-		  zone: az3
+          name: test3
+          region: region3
+          zone: az3
 ```
 
 这时设置denyCrossZoneLoadBalancing为true时，provider将没有符合条件的实例可以调用；若denyCrossZoneLoadBalancing设置为false时，consumer轮询调用provider-instance1、provider-instance2实例。
