@@ -5,6 +5,7 @@
   * [开发REST服务和调用REST服务](develop-rest-service)
   * [请求上下文](request-context)
   * [服务动态配置](using-configuration)
+  * [监听配置项变化](configuration-item-listen)
   * [服务注册发现](using-discovery)
   * [流量特征治理](using-governance)
 * 使用服务治理
