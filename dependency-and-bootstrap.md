@@ -200,7 +200,8 @@ spring:
         # 部署的时候，不用手工修改地址。
         address: ${PAAS_CSE_SC_ENDPOINT:http://127.0.0.1:30100}
         # 微服务向CSE发送心跳间隔时间，单位秒
-        healthCheckInterval: 10
+		# 注意：注册中心对服务实例健康检查间隔时间最小15秒，SDK设置小于15秒时，以15秒作为检测时间
+        healthCheckInterval: 15
         # 拉取实例的轮询时间，单位毫秒
         pollInterval: 15000
         # 优雅停机设置。优雅停机后，先从注册中心注销自己。这个时间表示注销自己后等待的时间，这个时间后才退出。
