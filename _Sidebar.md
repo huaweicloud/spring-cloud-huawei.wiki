@@ -39,6 +39,8 @@
 * 配置参考
   * [Bootstrap 配置: ServiceComb](bootstrap-servicecomb)
   * [Bootstrap 配置: Nacos](bootstrap-nacos)
+* 优秀实践
+  * [微服务优雅上线、下线](microservice-graceful-up-down)
 
 * 常见问题
   * [升级常见问题](problems-upgrade)
