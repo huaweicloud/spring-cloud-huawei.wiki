@@ -1,6 +1,8 @@
 # 微服务优雅上线、下线
 
-当容器还未就绪或者服务已下线时，上游服务能通过服务发现调用的都会出现503服务不可用异常情况，针对这种情况，下面介绍spring-cloud-huawei结合spring-boot-actuator实现服务优雅上下线，解决动态K8动态扩缩容总503服务不可用问题。
+服务注册时，容器可能还未就绪，但是已经对外提供服务，请求进来就会触发503服务不可用异常；微服务下线时，容器已进入销毁过程，但是注册中心还在健康检查时间范围没有剔除服务，仍然可以对外提供服务，请求进来也会触发503服务不可用异常。
+
+针对上面两种情况，spring-cloud-huawei结合spring-boot-actuator实现微服务优雅上下线，以解决动态扩缩容服务不可用问题。
 
 ## 微服务pom依赖
 
@@ -24,7 +26,7 @@
 
 注意：版本要求1.11.2-2021.0.x/1.11.2-2022.0.x及以上。
 
-## 优雅上下线功能使用
+## 优雅上下线相关配置
 
 * Nacos作为注册中心
 
@@ -64,18 +66,8 @@ management:
         nacos-service-registry: service-registry/nacos
 ```
 
-management.endpoints.web.exposure.include内容可以是*，也可以是"health,nacos-service-registry"。
-management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri，如上配置，可以通过以下接口调用实现服务注册：
-
-调用url:http://127.0.0.1:8080/actuator/service-registry/nacos，端口为启动服务的端口
-
-调用body内容如下，如果是使用优雅下线功能，参数值写DOWN：
-
-```json
-{
-  "status": "UP"
-}
-```
+management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
+management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"为Endpoint的调用uri。
 
 * Servicecomb作为注册中心
 
@@ -115,15 +107,44 @@ management:
         servicecomb-service-registry: service-registry/servicecomb
 ```
 
-management.endpoints.web.exposure.include内容可以是*，也可以是"health,servicecomb-service-registry"。
-management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"Endpoint的调用uri，如上配置，可以通过以下接口调用实现服务注册：
+management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,servicecomb-service-registry"。
+management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"为Endpoint的调用uri。
 
-调用url:http://127.0.0.1:8080/actuator/service-registry/servicecomb，端口为启动服务的端口
+## 实现优雅上下线
 
-调用body内容如下，如果是使用优雅下线功能，参数值写DOWN：
+* 虚拟机场景(servicecomb注册中心为例)
+
+优雅上线
+
+自动脚本持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
+
+结合上述设置配置，可以通过以下接口调用实现服务注册：调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，端口号当前微服务设置的端口号，设置body内容如下：
 
 ```json
 {
   "status": "UP"
 }
 ```
+
+优雅下线
+
+如果是通过平台部署，可以在点击服务下线时，优先调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线；如果是手动部署的，则通过手动调用链接方式实现优雅下线。
+
+* K8S容器场景(servicecomb注册中心为例)
+
+优雅上线
+
+实现容器pod的PostStart，并持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
+
+结合上述设置配置，可以通过以下接口调用实现服务注册：调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，端口号当前微服务设置的端口号，设置body内容如下：
+
+```json
+{
+  "status": "UP"
+}
+```
+
+优雅下线
+
+实现容器pod的PreStop，调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
+
