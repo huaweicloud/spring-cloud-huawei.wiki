@@ -118,7 +118,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 自动脚本持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
 
-结合上述设置配置，可以通过以下接口调用实现服务注册：调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，端口号当前微服务设置的端口号，设置body内容如下：
+结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，端口号当前微服务设置的端口号，设置body内容如下：
 
 ```json
 {
@@ -128,7 +128,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 优雅下线
 
-如果是通过平台部署，可以在点击服务下线时，优先调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线；如果是手动部署的，则通过手动调用链接方式实现优雅下线。
+如果是通过平台部署，可以在点击服务下线时，优先调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线；如果是手动部署的，则通过手动调用链接方式实现优雅下线。
 
 * K8S容器场景(servicecomb注册中心为例)
 
@@ -136,7 +136,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 实现容器pod的PostStart，并持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
 
-结合上述设置配置，可以通过以下接口调用实现服务注册：调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，端口号当前微服务设置的端口号，设置body内容如下：
+结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，端口号当前微服务设置的端口号，设置body内容如下：
 
 ```json
 {
@@ -146,5 +146,5 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 优雅下线
 
-实现容器pod的PreStop，调用http://127.0.0.1:8080/actuator/service-registry/servicecomb，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
+实现容器pod的PreStop，调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
 
