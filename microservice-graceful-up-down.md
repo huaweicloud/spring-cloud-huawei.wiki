@@ -67,7 +67,7 @@ management:
 ```
 
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
-management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"为Endpoint的调用uri。
+management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri。
 
 * Servicecomb作为注册中心
 
@@ -108,7 +108,7 @@ management:
 ```
 
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,servicecomb-service-registry"。
-management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"为Endpoint的调用uri。
+management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"Endpoint的调用uri。
 
 ## 实现优雅上下线
 
