@@ -1,8 +1,29 @@
 # 服务端API安全策略鉴权
 
-微服务应用中服务越来越多，调用关系越来越复杂，有些特殊的微服务为了保证安全调用，需要针对特定的API接口作鉴权调用。
+微服务应用中服务越来越多，调用关系越来越复杂，有些特殊的微服务为了保证安全调用或者特殊情况下仅保证某些API可调用，因此需要针对特定的API接口作鉴权调用，下面介绍如何使用API安全策略鉴权确保服务安全调用。
 
-## 客户端、服务端注册认证信息
+## 身份认证
+
+首先确认token校验是否开启，配置信息如下，默认值是true开启token校验：
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      webmvc:
+        publicKey:
+          tokenCheckEnabled: true
+```
+
+认证场景：
+
+1、开启token校验时，通过header或者上下文获取token信息，解析获取私钥、服务id、实例id进行当前客户端身份校验；
+
+2、关闭token校验时，header里面有serviceName信息时，以serviceName作为身份信息通过身份认证；
+
+3、关闭token校验时，header里面无serviceName信息时，校验并解析token，获取私钥、服务id、实例id进行当前客户端身份校验。
+
+## 客户端、服务端开启认证配置
 
 * 服务端
 
@@ -37,7 +58,7 @@ spring:
       webmvc:
         publicKey:
           acls:
-            app: canary                         # 应用名称
+            app: canary                       # 应用名称
             mode: permissive                  # 模式，permissive：宽容模式；enforcing：强制模式
             provider: account                 # 服务端名称
             action:
@@ -66,6 +87,8 @@ spring:
 uri支持前缀(xxx/*)、后缀(*/xxx)、精确三种匹配规则。
 
 ## 注意事项
+
+* 版本要求：1.11.2-2021.0.x/1.11.2-2022.0.x及以上版本。
 
 * 设置的黑名单、白名单规则是同时生效的。
 
