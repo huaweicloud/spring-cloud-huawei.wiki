@@ -61,7 +61,6 @@ management:
     web:
       exposure:
         include: "*"
-      base-path: /
       path-mapping:
         nacos-service-registry: service-registry/nacos
 ```
@@ -102,7 +101,6 @@ management:
     web:
       exposure:
         include: "*"
-      base-path: /
       path-mapping:
         servicecomb-service-registry: service-registry/servicecomb
 ```
