@@ -6,6 +6,15 @@
 
 ## 微服务pom依赖
 
+* actuator依赖
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+
 * 注册中心为cse(servicecomb)
 
 ```xml
@@ -110,6 +119,67 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 ## 实现优雅上下线
 
+* K8S容器场景(servicecomb注册中心为例)
+
+优雅上线
+
+实现容器pod的PostStart，并持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
+
+```xml
+"post_start":  {
+    "type": "command",
+    "parameters": {},
+    "command": [
+        "sh",
+        "/opt/cloud/cdpipelinesvr/online.sh"   # 根据业务填写脚本路径
+    ]
+}
+```
+
+结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，端口号当前微服务设置的端口号，设置body内容如下：
+
+```json
+{
+  "status": "UP"
+}
+```
+
+自动化脚本：
+
+```json
+ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
+port=8443   # 微服务端口，根据服务自身业务修改
+status_check() {
+  result=$(curl -k -X GET "http://$ip:$port/actuator/health" -H "accept: application/json")  # 此处协议可根据自身业务选择https或者http
+  echo "${result}" | cut -c12-13
+}
+
+status=$(status_check)
+count=0
+until [ "UP"x = "$status"x ]; do
+  status=$(status_check)
+  count=$((count + 1))
+  echo "check fail, retrying ${count}"
+  sleep 1
+done
+curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   # 此处协议可根据自身业务选择https或者http
+```
+
+优雅下线
+
+实现容器pod的PreStop，调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
+
+```xml
+"pre_stop":  {
+    "type": "command",
+    "parameters": {},
+    "command": [
+        "sh",
+        "/opt/cloud/cdpipelinesvr/offline.sh"  # 根据业务填写脚本路径
+    ]
+}
+```
+
 * 虚拟机场景(servicecomb注册中心为例)
 
 优雅上线
@@ -127,22 +197,3 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 优雅下线
 
 如果是通过平台部署，可以在点击服务下线时，优先调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线；如果是手动部署的，则通过手动调用链接方式实现优雅下线。
-
-* K8S容器场景(servicecomb注册中心为例)
-
-优雅上线
-
-实现容器pod的PostStart，并持续检查/health接口，当/health接口返回200时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
-
-结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，端口号当前微服务设置的端口号，设置body内容如下：
-
-```json
-{
-  "status": "UP"
-}
-```
-
-优雅下线
-
-实现容器pod的PreStop，调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
-
