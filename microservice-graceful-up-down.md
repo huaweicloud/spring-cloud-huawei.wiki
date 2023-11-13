@@ -146,7 +146,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 自动化脚本：
 
-```json
+```yaml
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
 port=8443  #服务端口号
 status_check() {
