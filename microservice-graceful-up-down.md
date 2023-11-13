@@ -148,9 +148,9 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 ```json
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
-port=8443   # 微服务端口，根据服务自身业务修改
+port=8443  #服务端口号
 status_check() {
-  result=$(curl -k -X GET "http://$ip:$port/actuator/health" -H "accept: application/json")  # 此处协议可根据自身业务选择https或者http
+  result=$(curl -k -X GET "http://$ip:$port/actuator/health" -H "accept: application/json") #协议根据服务定http/https
   echo "${result}" | cut -c12-13
 }
 
@@ -162,7 +162,7 @@ until [ "UP"x = "$status"x ]; do
   echo "check fail, retrying ${count}"
   sleep 1
 done
-curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   # 此处协议可根据自身业务选择https或者http
+curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
 
 优雅下线
