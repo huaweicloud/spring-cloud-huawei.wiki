@@ -179,6 +179,14 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Conte
     ]
 }
 ```
+自动化脚本：
+
+```yaml
+ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
+port=8443   # 微服务端口
+curl -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "DOWN"}'  # 此处协议根据服务自身可改为https或http
+sleep 20  # 睡眠20秒
+```
 
 * 虚拟机场景(servicecomb注册中心为例)
 
