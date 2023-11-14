@@ -21,7 +21,7 @@
   * [客户端隔离仓](bulkhead-client)
   * [路由管理](router)
   * [标签亲和性路由功能](affinity-tag-router)
-  * [安全隔离功能](region-zone-security)
+  * [数据中心亲和性路由功能](region-zone-route)
   * [无损升级](hitless-upgrade)
   * [快速失败](fail-fast)
   * [上报治理状态到CSE仪表盘](dashboard)
