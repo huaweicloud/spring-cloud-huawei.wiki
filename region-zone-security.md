@@ -2,9 +2,9 @@
 
 某些业务可能需要在不同的region、AZ部署相同的服务，但是使用同一个注册中心，这样会导致不同的region、AZ间相互调用，有可能引起网络延迟和数据归档等问题，因此就需要依赖安全隔离能力进行调用隔离。
 
-## 安全隔离功能相关配置
+## 数据中心亲和性路由功能相关配置
 
-开启安全隔离功能开关配置，默认为false：
+开启数据中心亲和性路由功能开关配置，默认为false：
 
 ```yaml
 spring:
@@ -53,7 +53,7 @@ spring:
 
 ## 调用逻辑
 
-设定enabledZoneAware为true开启安全隔离调用，注册中心使用servicecomb引擎，以1个consumer、2个provider实例来说明：
+设定enabledZoneAware为true开启数据中心亲和性路由调用，注册中心使用servicecomb引擎，以1个consumer、2个provider实例来说明：
 
 consumer设置属性：
 
