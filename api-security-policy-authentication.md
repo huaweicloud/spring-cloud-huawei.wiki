@@ -17,11 +17,11 @@ spring:
 
 认证场景：
 
-1、开启token校验时，通过header或者上下文获取token信息，解析获取私钥、服务id、实例id进行当前客户端身份校验；
+1、开启token校验时，通过header或者上下文获取token信息，校验并解析获取服务id、实例id及公钥进行当前客户端身份校验；
 
 2、关闭token校验时，header里面有serviceName信息时，以serviceName作为身份信息通过身份认证；
 
-3、关闭token校验时，header里面无serviceName信息时，校验并解析token，获取私钥、服务id、实例id进行当前客户端身份校验。
+3、关闭token校验时，header里面无serviceName信息时，校验并解析获取服务id、实例id及公钥进行当前客户端身份校验。
 
 ## 客户端、服务端开启认证配置
 
@@ -49,7 +49,7 @@ spring:
           consumerEnabled: true
 ```
 
-该配置开启后，请求服务端时，会将本服务的身份信息生成token，放入请求上下文中，提供服务端作身份校验。
+该配置开启后，请求服务端时，会将本服务的服务id、实例id构建生成token，放入请求上下文中，标识当前客户端身份信息。
 
 注意：在serviceA-》serviceB-》serviceC调用链上，serviceB既作为serviceA的服务端，又作为serviceC的客户端，如果serviceB只开启校验配置，那么serviceC只能获取到serviceA的身份信息，所以当serviceC需要校验serviceB的身份信息时，serviceB还要同时开启构建身份信息配置，即serviceB需要配置如下配置信息：
 
