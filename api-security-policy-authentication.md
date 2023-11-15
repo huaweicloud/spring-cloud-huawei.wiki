@@ -25,7 +25,7 @@ spring:
 
 ## 客户端、服务端开启认证配置
 
-* 服务端
+* 服务端开启校验配置开关
 
 ```yaml
 spring:
@@ -36,7 +36,9 @@ spring:
           securityPolicyEnabled: true
 ```
 
-* 客户端、微服务网关
+该配置开启后，会对上游客户端进行身份校验。
+
+* 客户端、微服务网关构建身份信息配置开关
 
 ```yaml
 spring:
@@ -44,6 +46,20 @@ spring:
     servicecomb:
       webmvc:
         publicKey:
+          consumerEnabled: true
+```
+
+该配置开启后，请求服务端时，会将本服务的身份信息生成token，放入请求上下文中，提供服务端作身份校验。
+
+注意：在serviceA-》serviceB-》serviceC调用链上，serviceB既作为serviceA的服务端，又作为serviceC的客户端，如果serviceB只开启校验配置，那么serviceC只能获取到serviceA的身份信息，所以当serviceC需要校验serviceB的身份信息时，serviceB还要同时开启构建身份信息配置，即serviceB需要配置如下配置信息：
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      webmvc:
+        publicKey:
+          securityPolicyEnabled: true
           consumerEnabled: true
 ```
 
