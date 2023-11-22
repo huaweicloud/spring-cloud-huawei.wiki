@@ -106,3 +106,5 @@ spring:
 
 集成Spring Cloud Huawei以后，默认集成了上报仪表盘模块 `spring-cloud-starter-huawei-dashboard`，
 只需要通过配置就可以上报数据。
+
+版本要求：1.10.1-2020.0.x/1.10.1-2021.0.x及以上版本
