@@ -38,23 +38,6 @@ public class ProviderController {
 }
 ```
 
-* 服务端开启跨应用comsumer调用
-
-若要开启跨应用调用，首先需在provider端的bootstrap.yaml文件开启跨应用调用配置。 注意：需要升级微服务版本号，
-以便在服务中心重新注册微服务信息,即使是development开发环境，也需要升级微服务版本号，因为development环境下，
-也只有契约发生变化，才会重新注册契约。
-
-配置项如下：
-
-```
-spring:
-  cloud:
-    servicecomb:
-      discovery:
-        version: 0.0.1
-        allowCrossApp: true
-```
-
 # comsumer客户端开发
 
 # 1、RestTemplate方式调用服务
@@ -98,19 +81,6 @@ public class ConsumerController {
   public String sayHello(@RequestParam("name") String name) {
     return restTemplate.getForObject("http://basic-provider/sayHello?name={1}", String.class, name);
   }
-}
-```
-
-* 调用跨应用服务端
-
-跨应用调用时，需要加上provider所属的应用ID，格式为[appID]:[microserviceName]。
-示例假设provider所属应用为basic-application-cross，微服务名称为basic-provider；
-consumer所属应用为basic-application，微服务名称为basic-consumer，具体代码如下：
-
-```
-@GetMapping("/sayHello")
-public String sayHello(@RequestParam("name") String name) {
-	return restTemplate.getForObject("http://basic-application-cross.basic-provider/sayHello?name={1}", String.class, name);
 }
 ```
 

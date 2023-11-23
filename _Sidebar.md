@@ -41,6 +41,7 @@
   * [Bootstrap 配置: Nacos](bootstrap-nacos)
 * 优秀实践
   * [微服务优雅上线、下线](microservice-graceful-up-down)
+  * [Nacos跨Group、Servicecomb跨应用调用](nacos-group-servicecomb-app-cross)
 
 * 常见问题
   * [升级常见问题](problems-upgrade)
