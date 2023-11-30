@@ -23,6 +23,18 @@ spring:
 
 3、关闭token校验时，header里面无serviceName信息时，校验并解析获取服务id、实例id及公钥进行当前客户端身份校验。
 
+4、如果是校验CSE应用网关的token且注册中心为Nacos(Servicecomb注册中心暂时不支持)时，则需要开启跨Group调用，配置如下：
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      cross-group:
+        enabled: true
+        service-group-mappings:
+          cse-app-gateway: CSE_GATEWAY
+```
+
 ## 客户端、服务端开启认证配置
 
 * 服务端开启校验配置开关
