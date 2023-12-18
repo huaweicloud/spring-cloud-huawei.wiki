@@ -44,7 +44,7 @@ spring:
 
 ## 通过服务属性设置黑白名单规则
 
-* 配置服务端黑白名单校验规则
+* 服务端配置黑白名单校验规则
 
 ```yaml
 spring:
@@ -75,7 +75,7 @@ propertyName是指客户端微服务属性，可以是服务名、版本号；ru
 
 该方式主要是在客户端设置好自定义的服务属性key-value值，服务端黑白名单中配置与key-value对应的校验规则。
 
-* 配置服务端黑白名单校验规则
+* 服务端配置黑白名单校验规则
 
 ```yaml
 spring:
@@ -94,7 +94,7 @@ spring:
                 rule: x-value2*
 ```
 
-bootstrap.yaml中增加自定义属性：
+* 客户端bootstrap.yaml中增加自定义属性：
 
 ```yaml
 spring:
