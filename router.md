@@ -9,42 +9,71 @@
     Spring Cloud Gateway --> Consumer --> Provider
 ```
 
-## 路由管理规则
+## 服务级路由管理规则
 
 ```yaml
 servicecomb:
-    routeRule:
-      Provider: |                              # 服务名
-        - precedence: 2                        # 优先级，数字越大，优先级越高。
-          match:                               # 请求匹配规则。0..N个，不配置表示匹配。
-            headers:                           # header 匹配
-              region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
-                exact: 'providerRegion'
-                caseInsensitive: false         # 区分大小写
-              type:         
-                regex: gray_[a-z]+             # java 正则表达式匹配
-                caseInsensitive: true          # 不区分大小写
-          route:                               # 路由规则
-            - weight: 20                       # 权重值
-              tags:
-                version: 1.0.0                 # 实例标记。满足标记条件的实例放到这一组。
-            - weight: 80                       # 权重值
-              tags:
-                version: 2.0.0                 # 实例标记。满足标记条件的实例放到这一组。
-        
-        - precedence: 1
-          route:
-            - weight: 20
-              tags:
-                x-group: red
-            - weight: 80
-              tags:
-                x-group: green
+  routeRule:
+    Provider: |                              # 服务名
+      - precedence: 2                        # 优先级，数字越大，优先级越高。
+        match:                               # 请求匹配规则。0..N个，不配置表示匹配。
+          headers:                           # header 匹配
+            region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
+              exact: 'providerRegion'
+              caseInsensitive: false         # 区分大小写
+            type:         
+              regex: gray_[a-z]+             # java 正则表达式匹配
+              caseInsensitive: true          # 不区分大小写
+        route:                               # 路由规则
+          - weight: 20                       # 权重值
+            tags:
+              version: 1.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+          - weight: 80                       # 权重值
+            tags:
+              version: 2.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+      
+      - precedence: 1
+        route:
+          - weight: 20
+            tags:
+              x-group: red
+          - weight: 80
+            tags:
+              x-group: green
 ```
 
 上述规则指定 Consumer 访问 Provider 的路由管理。当请求中包含 region 和 type 两个 header 的时候，将 80% 流量转发到 2.0.0 版本，
 将 20% 流量转发到 1.0.0 版本。 当请求中不包含上述 header 的时候， 将 80% 的流量转发到实例 tag 为 green 的实例， 20% 的流量转发到
 实例 tag 为 red 的实例。 
+
+注意：当规则里面不含match的header匹配规则时，表示匹配。
+
+## 全局路由管理规则
+
+```yaml
+servicecomb:
+  globalRouteRule: |                              # 服务名
+    - precedence: 2                        # 优先级，数字越大，优先级越高。
+      match:                               # 请求匹配规则。0..N个，不配置表示匹配。
+        headers:                           # header 匹配
+          region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
+            exact: 'providerRegion'
+            caseInsensitive: false         # 区分大小写
+          type:         
+            regex: gray_[a-z]+             # java 正则表达式匹配
+            caseInsensitive: true          # 不区分大小写
+      route:                               # 路由规则
+        - weight: 20                       # 权重值
+          tags:
+            version: 1.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+        - weight: 80                       # 权重值
+          tags:
+            version: 2.0.0                 # 实例标记。满足标记条件的实例放到这一组。
+```
+
+上述规则指定 Consumer 访问下游所有服务端的路由管理。当请求中包含 region 和 type 两个 header 的时候，将 80% 流量转发到 2.0.0 版本，
+将 20% 流量转发到 1.0.0 版本。 当请求中不包含上述 header 的时候， 将 80% 的流量转发到实例 tag 为 green 的实例， 20% 的流量转发到
+实例 tag 为 red 的实例。
 
 注意：当规则里面不含match的header匹配规则时，表示匹配。
 
@@ -58,22 +87,22 @@ servicecomb:
 
 ```yaml
 servicecomb:
-    routeRule:
-      ServiceB: |                              # 服务名
-        - precedence: 1                        # 优先级，数字越大，优先级越高。
-          match:                               # 请求匹配规则。0..N个，不配置表示匹配。
-            headers:                           # header 匹配
-              region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
-                exact: 'providerRegion'
-                caseInsensitive: false         # 区分大小写
-          route:                               # 路由规则
-            - weight: 100                      # 权重值
-              tags:
-                version: 0.0.3                 # 实例标记。满足标记条件的实例放到这一组。
-          fallback:                            # 当前precedence下降级匹配规则
-            - weight: 100
-              tags:
-                version: 0.0.1                 # 基线版本实例
+  routeRule:
+    ServiceB: |                              # 服务名
+      - precedence: 1                        # 优先级，数字越大，优先级越高。
+        match:                               # 请求匹配规则。0..N个，不配置表示匹配。
+          headers:                           # header 匹配
+            region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
+              exact: 'providerRegion'
+              caseInsensitive: false         # 区分大小写
+        route:                               # 路由规则
+          - weight: 100                      # 权重值
+            tags:
+              version: 0.0.3                 # 实例标记。满足标记条件的实例放到这一组。
+        fallback:                            # 当前precedence下降级匹配规则
+          - weight: 100
+            tags:
+              version: 0.0.1                 # 基线版本实例
 ```
 
 结合多泳道示意图，业务已正常运行有泳道base、泳道A两条灰度泳道，泳道B的ServiceA(version:0.0.3)完成部署，但ServiceB(version:0.0.3)未部署时，请求进入泳道B的ServiceA，根据路由设置规则无法匹配ServiceB(version:0.0.3)服务：
