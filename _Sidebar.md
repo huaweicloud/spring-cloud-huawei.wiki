@@ -12,6 +12,7 @@
   * [服务治理概述](governance-introduction)
   * [服务端限流](rate-limiting-server)
   * [服务端隔离仓](bulkhead-server)
+  * [服务端熔断](circuit-breaker-provider)
   * [服务端黑白名单校验](whilte-black-server)
   * [服务端API安全策略鉴权](api-security-policy-authentication)
   * [负载均衡](load-balancing)
@@ -42,6 +43,7 @@
 * 优秀实践
   * [微服务优雅上线、下线](microservice-graceful-up-down)
   * [Nacos跨Group、Servicecomb跨应用调用](nacos-group-servicecomb-app-cross)
+  * [200响应码场景支持熔断、实例隔离](200-response-support-circuit-breaker)
 
 * 常见问题
   * [升级常见问题](problems-upgrade)

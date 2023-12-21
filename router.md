@@ -48,6 +48,43 @@ servicecomb:
 
 注意：当规则里面不含match的header匹配规则时，表示匹配。
 
+## 多泳道标签路由支持fallback降级配置路由
+
+* 多泳道示意图
+
+![](route-lane.png)
+
+* 路由规则
+
+```yaml
+servicecomb:
+    routeRule:
+      ServiceB: |                              # 服务名
+        - precedence: 1                        # 优先级，数字越大，优先级越高。
+          match:                               # 请求匹配规则。0..N个，不配置表示匹配。
+            headers:                           # header 匹配
+              region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
+                exact: 'providerRegion'
+                caseInsensitive: false         # 区分大小写
+          route:                               # 路由规则
+            - weight: 100                      # 权重值
+              tags:
+                version: 0.0.3                 # 实例标记。满足标记条件的实例放到这一组。
+          fallback:                            # 当前precedence下降级匹配规则
+            - weight: 100
+              tags:
+                version: 0.0.1                 # 基线版本实例
+```
+
+结合多泳道示意图，业务已正常运行有泳道base、泳道A两条灰度泳道，泳道B的ServiceA(version:0.0.3)完成部署，但ServiceB(version:0.0.3)未部署时，请求进入泳道B的ServiceA，根据路由设置规则无法匹配ServiceB(version:0.0.3)服务：
+
+1、未配置fallback路由时：流量会均匀分布到泳道base、泳道A的ServiceB服务；
+2、配置fallback路由规则时：流量会100%分布到泳道base的ServiceB服务。
+
+* 功能支持版本
+
+功能版本要求：1.11.4-2021.0.x/1.11.4-2022.0.x及以上版本。
+
 ## 如何配置实例的 tags
 
 默认包含 version 这 1 个 tag， 不需要定义。 其他tag可以通过配置项给微服务实例增加属性。 
