@@ -43,7 +43,7 @@
 * 优秀实践
   * [微服务优雅上线、下线](microservice-graceful-up-down)
   * [Nacos跨Group、Servicecomb跨应用调用](nacos-group-servicecomb-app-cross)
-  * [200响应码场景支持熔断、实例隔离](200-response-support-circuit-breaker)
+  * [200响应码场景支持熔断、实例隔离、重试](200-response-support-circuit-breaker)
 
 * 常见问题
   * [升级常见问题](problems-upgrade)
