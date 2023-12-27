@@ -66,7 +66,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 优雅上线
 
-实现容器pod的PostStart，并持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
+K8S容器post_start钩子中增加优雅上线脚本执行命令：
 
 ```yaml
 "post_start":  {
@@ -79,15 +79,7 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 }
 ```
 
-结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，其中端口号为当前微服务端口，请求body内容如下：
-
-```json
-{
-  "status": "UP"
-}
-```
-
-online.sh自动化脚本，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -110,7 +102,7 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 
 
 优雅下线
 
-实现容器pod的PreStop，调用 http://127.0.0.1:8080/actuator/service-registry/servicecomb ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令：
 
 ```yaml
 "pre_stop":  {
@@ -122,7 +114,8 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 
     ]
 }
 ```
-offline.sh自动化脚本，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+
+offline.sh自动化脚本如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -193,7 +186,7 @@ management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service
 
 优雅上线
 
-实现容器pod的PostStart，并持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线。
+K8S容器post_start钩子中增加优雅上线脚本执行命令：
 
 ```yaml
 "post_start":  {
@@ -206,15 +199,7 @@ management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service
 }
 ```
 
-结合上述设置配置，可以通过以下接口调用实现服务注册：调用 http://127.0.0.1:8080/actuator/service-registry/nacos ，其中端口号为当前微服务端口，请求body内容如下：
-
-```json
-{
-  "status": "UP"
-}
-```
-
-online.sh自动化脚本，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -237,7 +222,7 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Conte
 
 优雅下线
 
-实现容器pod的PreStop，调用 http://127.0.0.1:8080/actuator/service-registry/nacos ，status设置为DOWN，提前将服务从注册中心下线，实现优雅下线。
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令：
 
 ```yaml
 "pre_stop":  {
@@ -249,7 +234,8 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Conte
     ]
 }
 ```
-offline.sh自动化脚本，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+
+offline.sh自动化脚本内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
