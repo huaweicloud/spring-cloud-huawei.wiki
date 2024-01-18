@@ -126,7 +126,7 @@ spring:
     servicecomb:
       webmvc:
         publicKey:
-          apiPathWhitelist: ‘/api/white,/white/*,*/white’
+          apiPathWhitelist: '/api/white,/white/*,*/white'
 ```
 
 多个API间使用“,”隔开，每个api支持前缀(xxx/*)、后缀(*/xxx)、精确三种匹配规则。
