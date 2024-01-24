@@ -11,7 +11,7 @@
 Spring Cloud Huawei优雅停止分为如下步骤：
 
 * 将本微服务实例从注册中心移除，并等待一段时间。等待时间通过 `spring.cloud.servicecomb.discovery.waitTimeForShutDownInMillis`
-  配置，默认是30秒。
+  配置，默认是15秒。
 * 将本微服务状态设置为shutting down. 处于这个状态的微服务，在收到新的请求的时候，会拒绝请求，返回503。并等待
   一段时间让正在处理的请求处理完毕。等待时间通过 `spring.cloud.servicecomb.context.waitTimeForShutDownInMillis`
   配置，默认是3秒。
