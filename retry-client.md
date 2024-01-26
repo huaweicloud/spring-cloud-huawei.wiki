@@ -61,7 +61,7 @@ servicecomb:
 
 Spring Cloud Gateway可以使用上述重试策略和配置。
 
->>> 注意：当前版本不支持 retryOnSame 配置。 需要等待Spring Cloud Gateway社区版本支持传递上下文。
+>>> 注意：1.11.6-2023.0.x/1.11.6-2022.0.x/1.11.6-2021.0.x版本才开始支持 retryOnSame 配置。
 
 ## 注意事项
 
