@@ -62,7 +62,7 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,servicecomb-service-registry"。
 management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"Endpoint的调用uri。
 
-* 以原生yaml启动微服务为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
+* 微服务K8S容器启动，以原生yaml启动为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
 优雅上线
 
@@ -186,7 +186,7 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
 management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri。
 
-* 以原生yaml启动微服务为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
+* 微服务K8S容器启动，以原生yaml启动为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
 优雅上线
 
