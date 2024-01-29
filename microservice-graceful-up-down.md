@@ -4,6 +4,8 @@
 
 针对上面两种情况，spring-cloud-huawei结合spring-boot-actuator实现微服务优雅上下线，以解决动态扩缩容服务不可用问题。
 
+>>> 版本要求：1.11.2-2021.0.x/1.11.2-2022.0.x及以上版本。
+
 ## Servicecomb为注册中心场景
 
 * 微服务pom必须的依赖
