@@ -111,7 +111,7 @@ spec:
   containers:
     - name: main-container
       lifecycle:
-        postStart:
+        preStop:
           exec:
             command: [
               "sh",
@@ -235,7 +235,7 @@ spec:
   containers:
     - name: main-container
       lifecycle:
-        postStart:
+        preStop:
           exec:
             command: [
               "sh",
