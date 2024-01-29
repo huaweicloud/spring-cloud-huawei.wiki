@@ -6,7 +6,7 @@
 
 ## Servicecomb为注册中心场景
 
-* pom必须的依赖
+* 微服务pom必须的依赖
 
 ```xml
 <dependency>
@@ -22,7 +22,7 @@
 </dependency>
 ```
 
-* 开启优雅上下线配置
+* 微服务开启优雅上下线配置
 
 实现原理为：微服务启动时，先注册一个DOWN状态实例，此时外部无法调用该实例，容器设置脚本持续检查服务/health接口情况，当返回UP状态时，触发服务状态更新。
 
@@ -62,11 +62,11 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,servicecomb-service-registry"。
 management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"Endpoint的调用uri。
 
-* 结合K8S事件，执行脚本完成实例状态更新
+* 以原生yaml启动微服务为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
 优雅上线
 
-K8S容器post_start钩子中增加优雅上线脚本执行命令，Pod启动yaml中配置内容：
+K8S容器post_start钩子中增加优雅上线脚本执行命令，yaml中配置内容：
 
 ```yaml
 spec:
@@ -104,7 +104,7 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 
 
 优雅下线
 
-K8S容器pre_stop钩子中增加优雅下线脚本执行命令，Pod启动yaml中配置内容：
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令，yaml中配置内容：
 
 ```yaml
 spec:
@@ -130,7 +130,7 @@ sleep 20  # 睡眠20秒
 
 ## Nacos为注册中心场景
 
-* pom必须的依赖
+* 微服务pom必须的依赖
 
 ```xml
 <dependency>
@@ -146,7 +146,7 @@ sleep 20  # 睡眠20秒
 </dependency>
 ```
 
-* 开启优雅上下线配置
+* 微服务开启优雅上下线配置
 
 实现原理为：微服务启动时，关闭自动注册，此时服务无法对外提供服务，容器设置脚本持续检查服务/health接口情况，当返回UP状态时，触发服务状态更新。
 
@@ -186,11 +186,11 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
 management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri。
 
-* 结合K8S事件，执行脚本完成实例状态更新
+* 以原生yaml启动微服务为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
 优雅上线
 
-K8S容器post_start钩子中增加优雅上线脚本执行命令，Pod启动yaml中配置内容：
+K8S容器post_start钩子中增加优雅上线脚本执行命令，yaml中配置内容：
 
 ```yaml
 spec:
@@ -228,7 +228,7 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Conte
 
 优雅下线
 
-K8S容器pre_stop钩子中增加优雅下线脚本执行命令，Pod启动yaml中配置内容：
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令，yaml中配置内容：
 
 ```yaml
 spec:
