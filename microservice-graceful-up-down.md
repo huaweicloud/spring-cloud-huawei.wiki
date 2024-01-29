@@ -66,17 +66,19 @@ management.endpoints.web.path-mapping.servicecomb-service-registry配置"service
 
 优雅上线
 
-K8S容器post_start钩子中增加优雅上线脚本执行命令：
+K8S容器post_start钩子中增加优雅上线脚本执行命令，Pod启动yaml中配置内容：
 
 ```yaml
-"post_start":  {
-    "type": "command",
-    "parameters": {},
-    "command": [
-        "sh",
-        "/opt/cloud/cdpipelinesvr/online.sh"   # 根据业务填写脚本路径
-    ]
-}
+spec:
+  containers:
+    - name: main-container
+      lifecycle:
+        postStart:
+          exec:
+            command: [
+              "sh",
+              "/opt/cloud/cdpipelinesvr/online.sh"   # 根据业务填写脚本路径
+            ]
 ```
 
 online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
@@ -102,17 +104,19 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 
 
 优雅下线
 
-K8S容器pre_stop钩子中增加优雅下线脚本执行命令：
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令，Pod启动yaml中配置内容：
 
 ```yaml
-"pre_stop":  {
-    "type": "command",
-    "parameters": {},
-    "command": [
-        "sh",
-        "/opt/cloud/cdpipelinesvr/offline.sh"  # 根据业务填写脚本路径
-    ]
-}
+spec:
+  containers:
+    - name: main-container
+      lifecycle:
+        postStart:
+          exec:
+            command: [
+              "sh",
+              "/opt/cloud/cdpipelinesvr/offline.sh"   # 根据业务填写脚本路径
+            ]
 ```
 
 offline.sh自动化脚本如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
@@ -186,17 +190,19 @@ management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service
 
 优雅上线
 
-K8S容器post_start钩子中增加优雅上线脚本执行命令：
+K8S容器post_start钩子中增加优雅上线脚本执行命令，Pod启动yaml中配置内容：
 
 ```yaml
-"post_start":  {
-    "type": "command",
-    "parameters": {},
-    "command": [
-        "sh",
-        "/opt/cloud/cdpipelinesvr/online.sh"   # 根据业务填写脚本路径
-    ]
-}
+spec:
+  containers:
+    - name: main-container
+      lifecycle:
+        postStart:
+          exec:
+            command: [
+              "sh",
+              "/opt/cloud/cdpipelinesvr/online.sh"   # 根据业务填写脚本路径
+            ]
 ```
 
 online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
@@ -222,17 +228,19 @@ curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Conte
 
 优雅下线
 
-K8S容器pre_stop钩子中增加优雅下线脚本执行命令：
+K8S容器pre_stop钩子中增加优雅下线脚本执行命令，Pod启动yaml中配置内容：
 
 ```yaml
-"pre_stop":  {
-    "type": "command",
-    "parameters": {},
-    "command": [
-        "sh",
-        "/opt/cloud/cdpipelinesvr/offline.sh"  # 根据业务填写脚本路径
-    ]
-}
+spec:
+  containers:
+    - name: main-container
+      lifecycle:
+        postStart:
+          exec:
+            command: [
+              "sh",
+              "/opt/cloud/cdpipelinesvr/offline.sh"   # 根据业务填写脚本路径
+            ]
 ```
 
 offline.sh自动化脚本内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
