@@ -85,7 +85,7 @@ spec:
             ]
 ```
 
-online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' online.sh：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -123,7 +123,7 @@ spec:
             ]
 ```
 
-offline.sh自动化脚本如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+offline.sh自动化脚本如下，注意需要转化为unix格式sed -i 's/\r//' offline.sh：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -211,7 +211,7 @@ spec:
             ]
 ```
 
-online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返回UP时，调用定义的path-mapping路径，通知微服务注册实现优雅上线，内容如下，注意需要转化为unix格式sed -i 's/\r//' online.sh：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
@@ -249,7 +249,7 @@ spec:
             ]
 ```
 
-offline.sh自动化脚本内容如下，注意需要转化为unix格式sed -i 's/\r//' <filename>：
+offline.sh自动化脚本内容如下，注意需要转化为unix格式sed -i 's/\r//' offline.sh：
 
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
