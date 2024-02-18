@@ -52,7 +52,7 @@ servicecomb:
 
 ```yaml
 servicecomb:
-  globalRouteRule: |                              # 服务名
+  globalRouteRule: |
     - precedence: 2                        # 优先级，数字越大，优先级越高。
       match:                               # 请求匹配规则。0..N个，不配置表示匹配。
         headers:                           # header 匹配
@@ -76,6 +76,10 @@ servicecomb:
 实例 tag 为 red 的实例。
 
 注意：当规则里面不含match的header匹配规则时，表示匹配。
+
+* 功能支持版本
+
+功能版本要求：1.11.1-2021.0.x/1.11.1-2022.0.x及以上版本。
 
 ## 多泳道标签路由支持fallback降级配置路由
 
