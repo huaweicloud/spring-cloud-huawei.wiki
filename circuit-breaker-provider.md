@@ -111,6 +111,8 @@ servicecomb:
 
 ## 注意事项
 
+版本要求：1.11.4-2021.0.x/1.11.4-2022.0.x及以上版本。
+
 集成Spring Cloud Huawei以后，默认集成了服务端熔断模块 `spring-cloud-starter-huawei-governance`，
 只需要通过配置开启具体的服务端熔断策略。
 

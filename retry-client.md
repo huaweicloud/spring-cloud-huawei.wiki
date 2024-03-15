@@ -65,4 +65,6 @@ Spring Cloud Gateway可以使用上述重试策略和配置。
 
 ## 注意事项
 
+>>> 指定服务名重试功能版本要求：1.10.9-2021.0.x及以上版本。
+
 集成Spring Cloud Huawei以后，默认集成了客户端重试模块 `spring-cloud-starter-huawei-governance`，只需要通过配置开启具体的客户端重试策略。
