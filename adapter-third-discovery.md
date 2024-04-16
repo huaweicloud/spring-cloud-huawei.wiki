@@ -1,6 +1,6 @@
 # 如何适配第三方服务调用且保留服务治理能力
 
-调用第三方服务的时候，一个常见的做法是在Client指定 url，或者通过配置服务地址实现，这种情况下，如果Client调用链路中存在负载均衡选择服务时，则会提示对应的服务不存在而抛异常，而微服务的治理能力通常是基于负载均衡基础上实现的，所以服务治理与三方url调用存在很大的冲突。
+调用第三方服务的时候，一个常见的做法是在Client指定第三方服务ip:port，这种情况下Client不需要服务选择直接完成调用。Spring Cloud Huawei为了实现不同Client服务治理，在Client初始化中增加负载均衡、限流、熔断等治理相关过滤器，导致直接配置ip:port实现的三方调用提示服务不存在而抛异常，为了解决这个问题，引入simple注册发现本地配置，让第三方服务调用在服务发现基础上完成，从而保留服务的治理能力。
 
 ## 常见的第三方服务调用
 
@@ -13,7 +13,7 @@ public interface FeignService {
 }
 ```
 
-2、基于spring-boot-admin实现微服务健康监控时，配置admin服务端的地址完成微服务向admin注册：
+2、基于Spring Boot Admin实现微服务健康监控时，配置admin服务端的url完成微服务向admin注册：
 
 ```yaml
 spring:
@@ -53,7 +53,7 @@ spring:
 FeignClient不需要指定 URL，配置`simple`中定义的第三方服务名:
 
 ```java
-@FeignClient(name = "thirdParty(simple中定义的第三方服务名)")
+@FeignClient(name = "thirdParty")
 public interface FeignService {
   
 }
@@ -76,13 +76,13 @@ spring:
               - uri: "http://127.0.0.1:8077"  # 第三方服务端请求url
 ```
 
-通过指定服务名的形式，实现微服务向admin服务端注册:
+配置`simple` 定义的服务名，实现微服务向admin服务端注册:
 
 ```yaml
 spring:
   boot:
     admin:
       client:
-        url: "http://admin-server(simple中定义的第三方服务名):8077"
+        url: "http://admin-server:8077"
 ```
 
