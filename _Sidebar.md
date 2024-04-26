@@ -1,5 +1,6 @@
 * [Spring Cloud Huawei开发框架概述](Home)
 * [快速开始](quick-start)
+* [三方件编译版本说明](third-version-support-descriptions)
 * 使用Spring Cloud Huawei功能
   * [微服务依赖和boostrap配置](dependency-and-bootstrap)
   * [开发REST服务和调用REST服务](develop-rest-service)
