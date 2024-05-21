@@ -67,7 +67,7 @@
 
 ## 根据服务类型和中间件选型确定POM依赖
 
-根据实际应用场景，通常分为WebMvc微服务、WebFlux微服务、网关微服务3中微服务类型。这3种微服务类型可以搭配ServiceComb或者Nacos作为注册中心和配置中心。
+根据实际应用场景，通常分为WebMvc微服务、WebFlux微服务、网关微服务3种微服务类型。这3种微服务类型可以搭配ServiceComb或者Nacos作为注册中心和配置中心。
 
 * WebMvc微服务 + ServiceComb
 
