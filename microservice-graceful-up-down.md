@@ -91,7 +91,7 @@ online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
 port=8443  #服务端口号
 status_check() {
-  result=$(curl -k -X GET "http://$ip:$port/actuator/health" -H "accept: application/json") #协议根据服务定http/https
+  result=$(curl -k -X GET "http://$ip:$port/health" -H "accept: application/json") #协议根据服务定http/https
   echo "${result}" | cut -c12-13
 }
 
@@ -105,6 +105,9 @@ until [ "UP"x = "$status"x ]; do
 done
 curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
+
+>>>注意：
+1.11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health
 
 优雅下线
 
@@ -217,7 +220,7 @@ online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
 port=8443  #服务端口号
 status_check() {
-  result=$(curl -k -X GET "http://$ip:$port/actuator/health" -H "accept: application/json") #协议根据服务定http/https
+  result=$(curl -k -X GET "http://$ip:$port/health" -H "accept: application/json") #协议根据服务定http/https
   echo "${result}" | cut -c12-13
 }
 
@@ -231,6 +234,9 @@ until [ "UP"x = "$status"x ]; do
 done
 curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
+
+>>>注意：
+  1.11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health
 
 优雅下线
 
