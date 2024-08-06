@@ -36,3 +36,20 @@ spring:
                 series: SERVER_ERROR
 ```
 
+## 注册中心框架版本无法更新
+
+* 问题描述
+
+Spring Cloud Huawei版本升级后，注册中心对应的框架版本展示位置还是原来的版本号：
+
+* 问题原因和解决方案
+
+配置文件bootstrap.yaml调整版本号配置，另外可以增加CAS_INSTANCE_VERSION变量，适配servicestage部署时调整版本号，这样升级时不用手工修改版本号以更新框架版本号。
+
+```yaml
+spring:
+  cloud:
+    servicecomb:
+      discovery:
+        version: ${CAS_INSTANCE_VERSION:0.0.1}
+```

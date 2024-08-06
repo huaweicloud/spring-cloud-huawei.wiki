@@ -186,8 +186,8 @@ spring:
       service:
         # 微服务名称，和spring.application.name保持一致。
         name: ${spring.application.name}
-        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，
-        # 部署的时候，不用手工修改版本号，防止契约注册失败。
+        # 微服务版本号，本示例使用ServiceStage环境变量。建议保留这种配置方式，部署的时候，不用手工修改版本号，防止契约注册失败。
+        # 注意：如果配置文件没有CAS_INSTANCE_VERSION环境变量，SDK框架升级、契约改变的时候，手动更改版本号，否则无法更新。
         version: ${CAS_INSTANCE_VERSION:0.0.1}
         # 应用名称。默认情况下只有应用名称相同的微服务之间才可以相互发现。
         application: ${CAS_APPLICATION_NAME:basic-application}
