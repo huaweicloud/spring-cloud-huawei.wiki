@@ -9,6 +9,7 @@
   * [监听配置项](configuration-item-listen)
   * [服务注册发现](using-discovery)
   * [流量特征治理](using-governance)
+  * [使用swagger契约](using-swagger)
 * 使用服务治理
   * [服务治理概述](governance-introduction)
   * [服务端限流](rate-limiting-server)
