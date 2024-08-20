@@ -44,7 +44,9 @@ Spring Cloud Huawei版本升级后，注册中心对应的框架版本展示位�
 
 * 问题原因和解决方案
 
-配置文件bootstrap.yaml调整版本号配置，另外可以增加CAS_INSTANCE_VERSION变量，适配servicestage部署时调整版本号，这样升级时不用手工修改版本号以更新框架版本号。
+原因：因为框架版本信息在注册中心中属于服务信息，当bootstrap.yaml中的version版本号不更新时，不更新注册中心服务信息。
+
+解决方案：配置文件bootstrap.yaml调整版本号配置，另外可以增加CAS_INSTANCE_VERSION变量，适配servicestage部署时调整版本号，这样升级时不用手工修改版本号以更新框架版本号。
 
 ```yaml
 spring:

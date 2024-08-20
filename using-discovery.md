@@ -24,43 +24,6 @@ Spring Cloud的服务发现支持多个实现，Spring Cloud Huawei默认包含 
 
 集成和使用 ServiceComb 或者 Nacos 服务发现
 
-### 调用第三方服务
-
-在调用第三方服务的时候，一个常见的做法是在 `FeignClient` 指定 url，比如:
-
-```java
-@FeignClient(name = "thirdParty", url = "http://host:port")
-public interface FeignService {
-  
-}
-```
-
-这种方式不好的地方是需要关闭 Spring Cloud Huawei的治理能力。 为了保留治理能力，并且将第三方等同对待，可以采用 `simple` 注册发现：
-
-```yaml
-spring:
-  cloud:
-    discovery:
-      client:
-        simple: 
-          enabled: true
-          order: 0
-          instances:
-            thirdParty:
-              - host: "host"
-                port: 8080
-                instanceId: thirdParty01
-```
-
-Feign不需要指定 URL:
-
-```java
-@FeignClient(name = "thirdParty")
-public interface FeignService {
-  
-}
-```
-
 ### 使用 mesh 方式发现服务
 
 在使用 Service Mesh 的场景，微服务会将所有请求发到代理，由代理做服务发现，这个时候，可以使用 `mesh` 注册发现：

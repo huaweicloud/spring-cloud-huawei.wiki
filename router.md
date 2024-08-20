@@ -16,6 +16,7 @@ servicecomb:
   routeRule:
     Provider: |                              # 服务名
       - precedence: 2                        # 优先级，数字越大，优先级越高。
+        emptyProtection: true                # 筛选实例空实例保护，为true开启时，路由规则筛选后无实例返回所有实例，为false关闭时，返回空
         match:                               # 请求匹配规则。0..N个，不配置表示匹配。
           headers:                           # header 匹配
             region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
@@ -46,7 +47,9 @@ servicecomb:
 将 20% 流量转发到 1.0.0 版本。 当请求中不包含上述 header 的时候， 将 80% 的流量转发到实例 tag 为 green 的实例， 20% 的流量转发到
 实例 tag 为 red 的实例。 
 
-注意：当规则里面不含match的header匹配规则时，表示匹配。
+>>>注意：
+1、当规则里面不含match的header匹配规则时，表示匹配;
+2、emptyProtection配置版本要求：1.11.9-2021.0.x/1.11.9-2022.0.x/1.11.9-2023.0.x及以上版本。
 
 ## 全局路由管理规则
 
@@ -54,6 +57,7 @@ servicecomb:
 servicecomb:
   globalRouteRule: |
     - precedence: 2                        # 优先级，数字越大，优先级越高。
+      emptyProtection: true                # 筛选实例空实例保护，为true开启时，路由规则筛选后无实例返回所有实例，为false关闭时，返回空
       match:                               # 请求匹配规则。0..N个，不配置表示匹配。
         headers:                           # header 匹配
           region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
@@ -81,6 +85,8 @@ servicecomb:
 
 功能版本要求：1.11.1-2021.0.x/1.11.1-2022.0.x及以上版本。
 
+emptyProtection配置版本要求：1.11.9-2021.0.x/1.11.9-2022.0.x/1.11.9-2023.0.x及以上版本。
+
 ## 多泳道标签路由支持fallback降级配置路由
 
 * 多泳道示意图
@@ -94,6 +100,7 @@ servicecomb:
   routeRule:
     ServiceB: |                              # 服务名
       - precedence: 1                        # 优先级，数字越大，优先级越高。
+        emptyProtection: true                # 筛选实例空实例保护，为true开启时，路由规则筛选后无实例返回所有实例，为false关闭时，返回空
         match:                               # 请求匹配规则。0..N个，不配置表示匹配。
           headers:                           # header 匹配
             region:                          # 如果配置了多个 header，那么所有的 header 规则都必须和请求匹配
@@ -116,7 +123,9 @@ servicecomb:
 
 * 功能支持版本
 
-功能版本要求：1.11.4-2021.0.x/1.11.4-2022.0.x及以上版本。
+fallback功能版本要求：1.11.4-2021.0.x/1.11.4-2022.0.x及以上版本。
+
+emptyProtection配置版本要求：1.11.9-2021.0.x/1.11.9-2022.0.x/1.11.9-2023.0.x及以上版本。
 
 ## 如何配置实例的 tags
 

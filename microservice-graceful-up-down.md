@@ -90,11 +90,13 @@ online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
 port=8443  #服务端口号
+# 定义调用微服务健康检查接口及结果处理
 status_check() {
   result=$(curl -k -X GET "http://$ip:$port/health" -H "accept: application/json") #协议根据服务定http/https
-  echo "${result}" | cut -c12-13
+  echo "${result}" | cut -c12-13 #cut截取接口返回结果result的12-13位置字符作为status_check方法的结果
 }
 
+# 循环调用健康检查接口，判断返回结果是否满足要求
 status=$(status_check)
 count=0
 until [ "UP"x = "$status"x ]; do
@@ -103,11 +105,12 @@ until [ "UP"x = "$status"x ]; do
   echo "check fail, retrying ${count}"
   sleep 1
 done
+
+# 健康检查接口正确返回，调用状态更新接口将服务状态更新为‘上线’状态
 curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
 
->>>注意：
-1.11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health
+>>>注意：脚本仅供参考，具体实现、生效以项目适配测试为准。
 
 优雅下线
 
@@ -134,6 +137,8 @@ port=8443   # 微服务端口
 curl -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 'Content-Type: application/json' --data-raw '{"status": "DOWN"}'  # 此处协议根据服务自身可改为https或http
 sleep 20  # 睡眠20秒
 ```
+
+>>>注意：脚本仅供参考，具体实现、生效以项目适配测试为准。
 
 ## Nacos为注册中心场景
 
@@ -219,11 +224,13 @@ online.sh自动化脚本逻辑：持续检查/health接口，当/health接口返
 ```shell
 ip=$(ifconfig | grep 'inet' | grep -v 127.0.0.1 | awk '{print $2}')
 port=8443  #服务端口号
+# 定义调用微服务健康检查接口及结果处理
 status_check() {
   result=$(curl -k -X GET "http://$ip:$port/health" -H "accept: application/json") #协议根据服务定http/https
-  echo "${result}" | cut -c12-13
+  echo "${result}" | cut -c12-13 #cut截取接口返回结果result的12-13位置字符作为status_check方法的结果
 }
 
+# 循环调用健康检查接口，判断返回结果是否满足要求
 status=$(status_check)
 count=0
 until [ "UP"x = "$status"x ]; do
@@ -232,11 +239,14 @@ until [ "UP"x = "$status"x ]; do
   echo "check fail, retrying ${count}"
   sleep 1
 done
+
+# 健康检查接口正确返回，调用注册接口将服务注册到注册中心
 curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
 
 >>>注意：
-  1.11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health
+  1、11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health。
+  2、脚本仅供参考，具体实现、生效以项目适配测试为准。
 
 优雅下线
 
@@ -263,3 +273,5 @@ port=8443   # 微服务端口
 curl -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "DOWN"}'  # 此处协议根据服务自身可改为https或http
 sleep 20  # 睡眠20秒
 ```
+
+>>> 注意：文章中的自动化脚本仅供参考，具体实现、生效以项目适配测试为准。
