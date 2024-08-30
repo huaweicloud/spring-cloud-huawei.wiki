@@ -109,7 +109,9 @@ Spring Cloud Huawei版本命名原则：'-'后面为Spring Cloud的大版本，�
 
 1、以上依赖的JDK版本为Spring Cloud基本要求，如Spring Cloud 2022.0.x/2023.0.x分支需在JDK17基础上编译，其余分支均为JDK8。
 
-2、Spring Cloud 2023.0.x分支对应Spring Boot版本为3.2.x，2022.0.x分支对应Spring Boot版本为3.0.x-3.1.x，2021.0.x分支对应Spring Boot版本为2.x。
+2、Spring Cloud Huawei 2022.0.x/2023.0.x分支支持项目在JDK17/JDK21编译环境使用。
+
+3、Spring Cloud 2023.0.x分支对应Spring Boot版本为3.2.x，2022.0.x分支对应Spring Boot版本为3.0.x-3.1.x，2021.0.x分支对应Spring Boot版本为2.x。
 
 >>> 注意：Spring Boot 2.7.x~2.4.x和2.4.x以下版本之间变化较大，选择Spring Cloud Huawei版本时注意Spring Boot版本要在适配区间内。
 
