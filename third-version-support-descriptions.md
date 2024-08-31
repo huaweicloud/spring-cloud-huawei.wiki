@@ -128,7 +128,7 @@ Spring Cloud Huawei版本命名原则：'-'后面为Spring Cloud的大版本，�
 
 * 各版本已知问题
 
-1、Edgware、Finchley、Greenwich低于1.6.3-Greenwich及Hoxton低于1.9.3-Hoxton版本存在调用到已下线实例且实例一直不更新问题，问题记录issue：https://github.
-com/huaweicloud/spring-cloud-huawei/issues/690
+1、Edgware、Finchley、Greenwich低于1.6.3-Greenwich及Hoxton低于1.9.3-Hoxton版本存在调用到已下线实例且实例一直不更
+新问题，问题记录issue：https://github.com/huaweicloud/spring-cloud-huawei/issues/690
 
 2、1.11.7~1.11.8 2021.0.x/2022.0.x/2023.0.x版本在某些场景下nacos注册实例IP为空，问题记录issue：https://github.com/huaweicloud/spring-cloud-huawei/issues/1293
