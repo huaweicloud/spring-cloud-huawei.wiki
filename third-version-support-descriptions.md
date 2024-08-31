@@ -1,6 +1,6 @@
 表格为Spring Cloud Huawei历史各分支版本对应的Spring Boot、Spring Cloud、Java-chassis及JDK编译版本版本列表:
 
-| Spring Cloud Huawei版本 | Spring Cloud编译版本 | Spring Boot编译版本 | Java-chassis编译版本 | JDK编译版本    | JDK编译版本                                                    |
+| Spring Cloud Huawei版本 | Spring Cloud编译版本 | Spring Boot编译版本 | Java-chassis编译版本 | JDK编译版本    | 备注                                                         |
 |-----------------------|------------------|-----------------|------------------|------------|------------------------------------------------------------|
 | 1.11.9-2023.0.x (推荐)  | 2023.0.3         | 3.3.2           | 2.8.19           | OpenJDK 17 | 支持Nacos主、备双引擎;nacos支持servicestage自动化灰度发布                   |
 | 1.11.8-2023.0.x       | 2023.0.1         | 3.2.4           | 2.8.16           | OpenJDK 17 | config-center首次拉取配置支持重试; API鉴权支持设置黑、白名单uri                 |
