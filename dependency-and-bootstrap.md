@@ -137,7 +137,7 @@
 
 ## 使用zuul作网关
 
-Zuul网关目前已经不再提供支持。鉴于很多微服务搬迁仍然延用zuul作为网关的需求，spring-cloud-huawei框架提供1.8.1-Hoxton进行支持使用，具体依赖如下：
+Zuul网关目前已经不再提供支持。鉴于很多微服务搬迁仍然延用zuul作为网关的需求，spring-cloud-huawei框架提供1.9.4-Hoxton进行支持使用，具体依赖如下：
 
 ```
 <dependencies>
@@ -157,9 +157,9 @@ Zuul网关目前已经不再提供支持。鉴于很多微服务搬迁仍然延�
 
 ```
 <properties>
-  <spring-boot.version>2.3.5.RELEASE</spring-boot.version>
-  <spring-cloud.version>Hoxton.SR9</spring-cloud.version>
-  <spring-cloud-huawei.version>1.8.1-Hoxton</spring-cloud-huawei.version>
+  <spring-boot.version>2.3.12.RELEASE</spring-boot.version>
+  <spring-cloud.version>Hoxton.SR12</spring-cloud.version>
+  <spring-cloud-huawei.version>1.9.4-Hoxton</spring-cloud-huawei.version>
 </properties>
 ```
 
@@ -222,6 +222,8 @@ spring:
         enabled: false
         address: ${PAAS_CSE_DS_ENDPOINT:http://127.0.0.1:30109}
 ```
+
+>>> 注意：以上配置模板要求适配版本大于等于1.10.3-2021.0.x，更低版本下载源码查看DiscoveryBootstrapProperties内容适配下发配置
 
 ### Nacos
 
