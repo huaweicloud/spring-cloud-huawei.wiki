@@ -1,5 +1,7 @@
 # Bootstrap 配置: ServiceComb
 
+>>> 注意：以下配置模板适配版本大于等于1.10.3-2021.0.x，更低版本下载源码查看DiscoveryBootstrapProperties内容适配下发配置
+
 ## 推荐配置
 
 ```yaml
