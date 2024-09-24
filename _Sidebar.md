@@ -37,7 +37,8 @@
   * [集成和使用elasticJob](using-elasticjob)
 * 迁移改造问题
   * [迁移概述和迁移工具](https://github.com/huaweicse/migrator/wiki)
-  * [Nacos迁移到Spring Cloud Huawei](migrate-nacos-2-springcloud)
+  * [Cloud + Nacos迁移到Spring Cloud Huawei + Servicecomb](migrate-cloud-nacos-2-huaweicloud-serviceomb)
+  * [Cloud + Nacos迁移到Spring Cloud Huawei + Nacos](migrate-cloud-nacos-2-huaweicloud-nacos)
   * [HSF-Dubbo-RPC改造为Spring-Cloud序列化问题](migrate-hsf-2-springcloud-serialization)
 * 配置参考
   * [Bootstrap 配置: ServiceComb](bootstrap-servicecomb)

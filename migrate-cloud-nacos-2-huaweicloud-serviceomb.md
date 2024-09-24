@@ -138,11 +138,11 @@ bootsrap.yml文件中指定上述配置项， 每个fileSource对应配置中心
 
 ### 网关流控迁移
 
-Spring Cloud Alibaba集成Sentinel以后， 可以通过实现一个 GlobalFilter， 集成sentinel的功能。 Spring Cloud Huawei也可以使用[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/%E5%9F%BA%E4%BA%8E%E5%8A%A8%E6%80%81%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E6%B2%BB%E7%90%86)。 基本开发流程也是
+Spring Cloud Alibaba集成Sentinel以后， 可以通过实现一个 GlobalFilter， 集成sentinel的功能。 Spring Cloud Huawei也可以使用[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/using-governance)。 基本开发流程也是
 
-* [在网关实现 GlobalFilter](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitFilter.java)
-* [自定义错误处理](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitWebExceptionHandler.java) 
-* [将开发好的RateLimitFilter和RateLimitWebExceptionHandler声明为bean](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/master/basic/gateway/src/main/java/com/huaweicloud/samples/RouteConfiguration.java)
+* [在网关实现 GlobalFilter](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/Hoxton/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitFilter.java)
+* [自定义错误处理](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/Hoxton/basic/gateway/src/main/java/com/huaweicloud/samples/RateLimitWebExceptionHandler.java) 
+* [将开发好的RateLimitFilter和RateLimitWebExceptionHandler声明为bean](https://github.com/huaweicloud/spring-cloud-huawei-samples/blob/Hoxton/basic/gateway/src/main/java/com/huaweicloud/samples/RouteConfiguration.java)
 * 使用动态配置的方式下发流控规则
 
 ```
