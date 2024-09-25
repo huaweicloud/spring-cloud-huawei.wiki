@@ -129,9 +129,9 @@ spring:
 
 ### 治理迁移
 
-Spring Cloud Alibaba集成Sentinel以后，通过注解实现限流、熔断、降级等治理能力。 Spring Cloud Huawei治理原理参考[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/using-governance)。
+Spring Cloud Alibaba集成Sentinel以后，通过注解实现限流、熔断、降级等治理能力。 Spring Cloud Huawei是通过配置无侵入式实现治理，原理参考[基于动态配置的流量特征治理](https://github.com/huaweicloud/spring-cloud-huawei/wiki/using-governance)。
 
-当项目需要使用治理时，pom中添加governance依赖，配置中心下发对应治理的配置即可，各功能配置参考如下：
+当项目需要使用Spring Cloud Huawei治理时，pom中添加governance依赖，删除原有的sentinel依赖，然后配置中心下发对应治理配置即可，依赖及配置参考如下：
 
 #### governance依赖：
 
