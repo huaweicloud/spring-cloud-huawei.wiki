@@ -136,4 +136,4 @@ Spring Cloud Huawei版本命名原则：'-'后面为Spring Cloud的大版本，�
 
 2、1.11.7~1.11.8 2021.0.x/2022.0.x/2023.0.x版本在某些场景下nacos注册实例IP为空，问题记录issue：https://github.com/huaweicloud/spring-cloud-huawei/issues/1293
 
-3、1.11.9 2021.0.x/2022.0.x/2023.0.x以下(含)版本，使用Servicecomb双AZ容灾引擎时：1、引擎节点故障KIE不支持节点切换；2、某AZ引擎磁盘异常时，注册、配置中心节点无法切换。
+3、1.11.9 2021.0.x/2022.0.x/2023.0.x以下(含)版本，使用Servicecomb双AZ容灾引擎时：引擎节点故障KIE不支持节点切换；某AZ引擎磁盘异常时，注册、配置中心节点无法切换。
