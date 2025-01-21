@@ -34,6 +34,8 @@ spring:
         pollInterval: 15000
         # 优雅停机设置。优雅停机后，先从注册中心注销自己。这个时间表示注销自己后等待的时间，这个时间后才退出。
         waitTimeForShutDownInMillis: 15000
+        # 是否优先使用IPV6地址进行注册,默认为false，使用IPV4地址进行注册
+        preferIpv6Address: false
       config:
         # 配置中心地址，本示例使用ServiceStage环境变量。建议保留这种配置方式，
         # 部署的时候，不用手工修改地址。

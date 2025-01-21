@@ -27,7 +27,12 @@ servicecomb:
             prefix: "/"
   rateLimiting:
     AllOperation: |
+      # 允许通过的流量上限
       rate: 10
+      # 限流策略计数窗口刷新时间间隔，单位毫秒，默认值为1000毫秒
+      limitRefreshPeriod: 1000
+      # 当流量达到上限后，进入的请求允许等待的时间，超过后仍然未获取执行资源，错误返回；未达到限流上限时，请求不需要等待，单位毫秒，默认值为0
+      timeoutDuration: 10000
 ```
 
 全局限流可以通过匹配所有的url实现。 

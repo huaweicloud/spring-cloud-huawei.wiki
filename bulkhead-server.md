@@ -33,7 +33,9 @@ servicecomb:
     ## 隔离仓限制正在处理的请求数为2个，新来的请求等待1000毫秒没有获取到
     ## 许可，将被拒绝。
     timeConsumingOperation: |
+      # 发往某个实例的最大正在处理请求数，超过最大值的请求进入等待队列
       maxConcurrentCalls: 2
+      # 等待队列中请求最大等待时间，超过maxWaitDuration时间仍然未获得允许，那么请求失败返回
       maxWaitDuration: 1000
 ```
 
