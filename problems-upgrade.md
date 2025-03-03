@@ -55,3 +55,13 @@ spring:
       discovery:
         version: ${CAS_INSTANCE_VERSION:0.0.1}
 ```
+
+## 使用优雅上下线部署，服务异常重启后服务不可用问题
+
+* 问题描述
+
+基于Spring Cloud Huawei框架使用优雅上、下线能力部署微服务，当服务异常重启后，注册的实例无法访问，状态始终为DOWN。
+
+* 问题原因和解决方案
+
+升级Spring Cloud Huawei版本至1.11.8-2021.0.x/2022.0.x/2023.0.X及以上版本。
