@@ -43,7 +43,7 @@ public class InvokeProviderByEvent implements ApplicationListener<ApplicationRea
 
   private void invokeProvider() {
     if (isApplicationReady && isServiceInstanceRegistry) {
-      restTemplate.getForObject("http://limit-provider/period/quickly-limit", String.class);
+      restTemplate.getForObject("http://provider/eventInvoke", String.class);
     }
   }
 
