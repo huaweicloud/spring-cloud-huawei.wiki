@@ -16,7 +16,7 @@ Spring的bean初始化是无序的，ApplicationReadyEvent事件发布时并不�
 
 ## 推荐方案
 
-基于ApplicationReadyEvent、MicroserviceInstanceRegistrationEvent(Servicecomb注册实例完成事件)均完成情况下，发下下游服务的调用，如下代码示例：
+基于ApplicationReadyEvent、MicroserviceInstanceRegistrationEvent(Servicecomb注册实例完成事件)均完成情况下，发起下游服务的调用，如下代码示例：
 
 ```java
 @Component
