@@ -52,3 +52,4 @@
 * 常见问题
   * [升级常见问题](problems-upgrade)
   * [注册契约失败](faq-swagger-register)
+  * [启动过程中调用失败问题](starting-invoke-failed)
