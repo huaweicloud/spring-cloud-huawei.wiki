@@ -64,7 +64,10 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,servicecomb-service-registry"。
 management.endpoints.web.path-mapping.servicecomb-service-registry配置"servicecomb-service-registry"Endpoint的调用uri。
 
->>> 验证是否成功，本地能够正常启动服务，且输出日志：“Endpoint ID 'servicecomb-service-registry' contains invalid characters, please migrate to a valid format.”表明配置成功。
+>>> 验证是否成功:
+    1、本地能够正常启动服务，且输出日志：“Endpoint ID 'servicecomb-service-registry' contains invalid characters, please migrate to a valid format.”。
+    2、management.endpoints.web.exposure.include配置为*或者指定配置了servicecomb-service-registry。
+    以上两个同时具备后表明配置成功。
 
 * 微服务K8S容器启动，以原生yaml启动为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
@@ -110,7 +113,11 @@ done
 curl -k -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
 
->>>注意：脚本仅供参考，具体实现、生效以项目适配测试为准。
+>>> 注意：
+   1、脚本仅供参考，具体实现、生效以项目适配测试为准。
+   2、脚本中的端口port是指微服务暴露的端口，通常为server.port对应的值。
+   3、status_check中的的健康检查接口如果使用/actuator/health需要注意是否开启redis、数据库的健康检查，如果存在，评估下是否适合使用，推荐微服务自定义健康检查接口作为校验接口。
+   4、如果项目中有设置servlet.context-path配置参数，那么脚本中的健康检查、更新状态接口均需要增加context-path路径，如：/xxx/health，/xxx/actuator/service-registry/servicecomb
 
 优雅下线
 
@@ -138,7 +145,7 @@ curl -X POST http://$ip:$port/actuator/service-registry/servicecomb --header 'Co
 sleep 20  # 睡眠20秒
 ```
 
->>>注意：脚本仅供参考，具体实现、生效以项目适配测试为准。
+>>> 注意：脚本仅供参考，具体实现、生效以项目适配测试为准。
 
 ## Nacos为注册中心场景
 
@@ -198,7 +205,10 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
 management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri。
 
->>> 验证是否成功，本地能够正常启动服务，且输出日志：“Endpoint ID 'nacos-service-registry' contains invalid characters, please migrate to a valid format.”表明配置成功。
+>>> 验证是否成功：
+    1、本地能够正常启动服务，且输出日志：“Endpoint ID 'nacos-service-registry' contains invalid characters, please migrate to a valid format.”。
+    2、management.endpoints.web.exposure.include配置为*或者指定配置了nacos-service-registry。
+    以上两个同时具备后表明配置成功。
 
 * 微服务K8S容器启动，以原生yaml启动为例，在K8S的postStart、preStop钩子中添加上、下线脚本，实现微服务优雅上下线
 
@@ -244,9 +254,11 @@ done
 curl -k -X POST http://$ip:$port/actuator/service-registry/nacos --header 'Content-Type: application/json' --data-raw '{"status": "UP"}'   #协议根据服务定http/https
 ```
 
->>>注意：
+>>> 注意：
   1、11.7及以上版本配合容器的readlines检查增加注册健康检查，导致服务未完成注册时，actuator/health接口为DOWN的状态，无法作为服务是否健康判断，所以脚本中的接口需要业务自定义一个健康检查接口/health。
   2、脚本仅供参考，具体实现、生效以项目适配测试为准。
+  3、脚本中的端口port是指微服务暴露的端口，通常为server.port对应的值。
+  4、如果项目中有设置servlet.context-path配置参数，那么脚本中的健康检查、更新状态接口均需要增加context-path路径，如：/xxx/health，/xxx/actuator/service-registry/nacos
 
 优雅下线
 
