@@ -205,7 +205,7 @@ management:
 management.endpoints.web.exposure.include内容可以是"*"，也可以是"health,nacos-service-registry"。
 management.endpoints.web.path-mapping.nacos-service-registry配置"nacos-service-registry"Endpoint的调用uri。
 
->>> 验证是否成功：
+>>> 验证是否成功：  
     1、本地能够正常启动服务，且输出日志：“Endpoint ID 'nacos-service-registry' contains invalid characters, please migrate to a valid format.”。  
     2、management.endpoints.web.exposure.include配置为*或者指定配置了nacos-service-registry。  
     以上两个同时具备后表明配置成功。
