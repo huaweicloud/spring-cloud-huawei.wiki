@@ -86,7 +86,7 @@ spring:
           x-example-2: example-2
       # 注册发现相关配置     
       discovery:
-        # 是否启用注册发现
+        # 是否启用注册发现，boolean类型
         enabled: true
         # 是否启用实例更新消息推送
         watch: false
@@ -116,7 +116,7 @@ spring:
           region: y
           availableZone: z
       config:
-        # 是否启用动态配置
+        # 是否启用动态配置，boolean类型
         enabled: true
         # 启动的时候，如果无法拉取配置，是否启动失败
         firstPullRequired: true
