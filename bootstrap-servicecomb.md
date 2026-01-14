@@ -103,7 +103,7 @@ spring:
         waitTimeForShutDownInMillis: 15000
         # 配置该服务是否允许被跨应用调用
         allowCrossApp: false
-        # 注册中心的发布地址。默认可以不配置，自动从可用IP中取一个。
+        # 注册中心的发布地址。默认不需要配置，使用部署主机ip；手动配置时，填写对应IP即可，如127.0.0.1，不需要配置协议和端口号。
         publishAddress:
         # 主要用于网关，并且spring.cloud.gateway.discovery.locator.enabled=true的场景
         # 开启后定期查询微服务列表
