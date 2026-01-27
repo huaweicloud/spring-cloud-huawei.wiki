@@ -86,7 +86,7 @@ spring:
           x-example-2: example-2
       # 注册发现相关配置     
       discovery:
-        # 是否启用注册发现，boolean类型
+        # 是否启用注册发现，boolean类型,默认值true
         enabled: true
         # 是否启用实例更新消息推送
         watch: false
@@ -103,7 +103,7 @@ spring:
         waitTimeForShutDownInMillis: 15000
         # 配置该服务是否允许被跨应用调用
         allowCrossApp: false
-        # 注册中心的发布地址。默认不需要配置，使用部署主机ip；手动配置时，填写对应IP即可，如127.0.0.1，不需要配置协议和端口号。
+        # 微服务在注册中心的发布地址。默认不需要配置，使用部署主机ip；手动配置时，填写对应IP即可，如127.0.0.1，不需要配置协议和端口号。
         publishAddress:
         # 主要用于网关，并且spring.cloud.gateway.discovery.locator.enabled=true的场景
         # 开启后定期查询微服务列表
@@ -116,7 +116,7 @@ spring:
           region: y
           availableZone: z
       config:
-        # 是否启用动态配置，boolean类型
+        # 是否启用动态配置，boolean类型,默认值true
         enabled: true
         # 启动的时候，如果无法拉取配置，是否启动失败
         firstPullRequired: true
