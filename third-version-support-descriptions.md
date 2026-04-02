@@ -125,9 +125,7 @@
 
 Spring Cloud Huawei版本命名原则：'-'后面为Spring Cloud的大版本，前面为扩展版本，比如1.11.10-2023.0.x。
 
-Spring Cloud Huawei版本与Spring Cloud、Spring boot对应关系：1.11.10-2023.0.x对应Spring Cloud的大版本为2023.0.x，配套的spring boot版本为3.3.x/3.2.x，[spring cloud与spring boot版本关系](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions "关系详情")
-
-<a href="https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions" title="spring关系详情">spring cloud与spring boot版本关系详情</a>
+Spring Cloud Huawei版本与Spring Cloud、Spring boot对应关系：1.11.10-2023.0.x对应Spring Cloud的大版本为2023.0.x，配套的spring boot版本为3.3.x/3.2.x，[spring cloud与spring boot版本关系](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions)
 
 * JDK及主要三方件依赖版本要求
 
